@@ -319,12 +319,17 @@ function refreshModelOptions(){
 }
 function selectBusiness(key){
  if(!BUSINESS_TYPES[key])return;
- currentBusiness=key;db.activeBusiness=key;localStorage.setItem(KEY,JSON.stringify(db));
+ currentBusiness=key;
+ db.activeBusiness=key;
+ // Simpan kategori secara aman. Jika penyimpanan penuh (misalnya foto katalog besar),
+ // perpindahan halaman tetap harus berjalan dan data lama tidak boleh dihapus.
+ try{localStorage.setItem(KEY,JSON.stringify(db));}catch(err){console.warn('Kategori tidak tersimpan karena ruang penyimpanan penuh.',err);}
  refreshModelOptions();
  document.getElementById('appTitle').textContent=BUSINESS_TYPES[key].label.toUpperCase();
  document.getElementById('appSubtitle').textContent='Kalkulator ukuran • bahan • stok • HPP • keuntungan • pesanan';
  document.getElementById('customerHeading').textContent='Ukuran / Spesifikasi '+BUSINESS_TYPES[key].label;
  document.getElementById('quoteHeading').textContent='Penawaran harga • '+BUSINESS_TYPES[key].label;
+ applyDimensionLabels();
  document.getElementById('tabs').style.display='flex';
  showTab('customer');
 }
