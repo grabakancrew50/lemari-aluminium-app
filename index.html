@@ -166,8 +166,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <section id="bom">
 <div class="card">
 <div class="workspace-title"><h2>Atur kebutuhan bahan per produk</h2><button class="back-home" onclick="goHome()">← Beranda</button></div>
-<p class="muted">Masukkan jumlah bahan yang habis untuk membuat satu unit lemari. Stok baru dipotong saat produksi dicatat.</p>
+<p class="muted">Resep awal tersedia untuk model standar aluminium, pagar, kanopi, harmonika, neon box, rombong, dan box sound. Angka kebutuhan di bawah adalah perkiraan awal per unit/proyek dan wajib disesuaikan dengan gambar kerja, ukuran aktual, ketebalan, bentang, beban, serta metode pemasangan. Stok baru dipotong saat produksi dicatat.</p>
 <div class="grid">
+<div class="note"><b>Penting sebelum dipakai:</b> bahan resep otomatis ditambahkan ke daftar stok dengan stok awal 0 dan harga Rp0. Buka menu Bahan & Stok untuk mengisi ukuran, satuan stok, jumlah stok nyata, dan harga beli terbaru. Samakan satuan resep dengan satuan stok agar pengurangan otomatis saat produksi dapat berjalan. Jangan gunakan taksiran ini sebagai gambar struktur final atau dasar keamanan konstruksi.</div>
 <div class="field full"><label>Pilih model produk</label><select id="bomModel"><option>2 Pintu</option><option>3 Pintu</option><option>Sliding</option><option>Lemari dapur</option><option>Custom</option></select></div>
 <div class="field full"><label>Pilih bahan</label><select id="bomMaterial"></select></div>
 <div class="field"><label>Kebutuhan per unit</label><input id="bomQty" type="number" min="0" step="0.01" placeholder="Contoh 2.5"></div>
