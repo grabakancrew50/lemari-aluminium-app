@@ -285,9 +285,22 @@ const BUSINESS_TYPES={
  soundbox:{label:'Box Sound',models:['Box subwoofer','Box speaker 12 inch','Box speaker 15 inch','Box line array','Box monitor','Box sound custom']}
 };
 let currentBusiness=db.activeBusiness||'aluminium';
+const DIMENSION_LABELS={
+ aluminium:['Panjang (P)','Lebar / kedalaman (L)','Tinggi (T)'],
+ pagar:['Panjang pagar / bentang (P)','Tebal / kedalaman (L)','Tinggi pagar (T)'],
+ kanopi:['Lebar bentang (P)','Panjang keluar kanopi (L)','Tinggi kanopi (T)'],
+ harmonika:['Lebar bukaan (P)','Kedalaman / tebal (L)','Tinggi bukaan (T)'],
+ neonbox:['Panjang neon box (P)','Kedalaman box (L)','Tinggi neon box (T)'],
+ rombong:['Panjang rombong (P)','Lebar / kedalaman (L)','Tinggi rombong (T)'],
+ soundbox:['Lebar box sound (P)','Kedalaman box (L)','Tinggi box sound (T)']
+};
+function applyDimensionLabels(){
+ const ids=[['custP','custL','custT'],['qP','qL','qT']];
+ ids.forEach(group=>group.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.closest('.field').querySelector('label').textContent=DIMENSION_LABELS[currentBusiness][i]+(group[0]==='qP'?' (cm)':'');}));
+}
 function allModels(){return [...new Set(Object.values(BUSINESS_TYPES).flatMap(x=>x.models).concat(['2 Pintu','3 Pintu','Sliding','Lemari dapur','Custom']))]}
 function refreshModelOptions(){const models=BUSINESS_TYPES[currentBusiness].models;['custModel','bomModel','prodModel','priceModel','qModel'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=models.map(m=>'<option>'+esc(m)+'</option>').join('');if(models.includes(old))el.value=old;});}
-function selectBusiness(key){if(!BUSINESS_TYPES[key])return;currentBusiness=key;db.activeBusiness=key;localStorage.setItem(KEY,JSON.stringify(db));refreshModelOptions();document.getElementById('appTitle').textContent=BUSINESS_TYPES[key].label.toUpperCase();document.getElementById('appSubtitle').textContent='Kalkulator ukuran • bahan • stok • HPP • keuntungan • pesanan';document.getElementById('customerHeading').textContent='Ukuran / Spesifikasi '+BUSINESS_TYPES[key].label;document.getElementById('quoteHeading').textContent='Penawaran harga • '+BUSINESS_TYPES[key].label;document.getElementById('catalogHeading').textContent='Katalog '+BUSINESS_TYPES[key].label;document.getElementById('wardrobeExamples').style.display=key==='aluminium'?'grid':'none';document.getElementById('tabs').style.display='flex';showTab('customer');}
+function selectBusiness(key){if(!BUSINESS_TYPES[key])return;currentBusiness=key;db.activeBusiness=key;localStorage.setItem(KEY,JSON.stringify(db));refreshModelOptions();applyDimensionLabels();document.getElementById('appTitle').textContent=BUSINESS_TYPES[key].label.toUpperCase();document.getElementById('appSubtitle').textContent='Kalkulator ukuran • bahan • stok • HPP • keuntungan • pesanan';document.getElementById('customerHeading').textContent='Ukuran / Spesifikasi '+BUSINESS_TYPES[key].label;document.getElementById('quoteHeading').textContent='Penawaran harga • '+BUSINESS_TYPES[key].label;document.getElementById('catalogHeading').textContent='Katalog '+BUSINESS_TYPES[key].label;document.getElementById('wardrobeExamples').style.display=key==='aluminium'?'grid':'none';document.getElementById('tabs').style.display='flex';showTab('customer');}
 function showTab(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===id));renderAll();}
 function goHome(){document.getElementById('tabs').style.display='none';document.getElementById('appTitle').textContent='SISTEM USAHA PRODUKSI';document.getElementById('appSubtitle').textContent='Pilih jenis produk yang ingin dibuat';showTab('home');}
 
