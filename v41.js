@@ -31,5 +31,77 @@ async function addStockMovements(){
  const rows=table.querySelectorAll('tbody tr');
  for(const tr of rows){if(tr.querySelector('[data-v41move]'))continue;let edit=tr.querySelector('[data-edit]');if(!edit)continue;let id=edit.dataset.edit,td=document.createElement('td'),btn=document.createElement('button');btn.className='btn secondary small';btn.textContent='Stok ±';btn.dataset.v41move='1';btn.onclick=async()=>{let item=(await all('materials')).find(x=>x.id===Number(id));if(!item)return;modal('<h2>Mutasi stok: '+e(item.name)+'</h2><div class="v41form"><div><label>Jenis</label><select id="mvType"><option value="in">Stok masuk</option><option value="out">Stok keluar</option><option value="adjust">Set stok akhir</option></select></div><div><label>Jumlah ('+e(item.unit||'pcs')+')</label><input id="mvQty" type="number" min="0" step="0.01"></div><div class="full"><label>Catatan</label><input id="mvNote" placeholder="Pembelian / pemakaian / koreksi"></div></div><p class="v41small">Stok saat ini: '+item.stock+' '+e(item.unit||'pcs')+'</p><div class="modalfoot"><button class="btn outline" onclick="closeModal()">Batal</button><button class="btn" id="mvSave">Simpan mutasi</button></div>');$('#mvSave').onclick=async()=>{let q=n($('#mvQty').value),type=$('#mvType').value;if(!q){toast('Jumlah harus lebih dari nol');return}let before=n(item.stock),after=type==='in'?before+q:type==='out'?Math.max(0,before-q):q;if(type==='out'&&q>before){toast('Stok tidak mencukupi');return}item.stock=after;item.movements=Array.isArray(item.movements)?item.movements:[];item.movements.push({date:date(),type,qty:q,before,after,note:$('#mvNote').value.trim()});await put('materials',item);closeModal();toast('Mutasi stok tersimpan');nav('inventory')};};td.appendChild(btn);tr.appendChild(td)}
 }
-function cloud(){$('#main').innerHTML=head('Cloud & multi-user','Status sinkronisasi dan keamanan data')+'<section class="card"><div class="pill">Belum dikonfigurasi</div><h3 class="sectiontitle" style="margin-top:12px">Sinkronisasi cloud</h3><p>Versi saat ini tetap menyimpan data utama di perangkat (IndexedDB) dan mendukung cadangan/pemulihan JSON yang sudah tersedia. Sinkronisasi otomatis lintas HP dan ruang kerja multi-user belum diaktifkan karena memerlukan proyek backend, autentikasi, serta kebijakan akses milik Anda.</p><p class="v41small">Jangan menghapus data browser sebelum membuat cadangan. Untuk mengaktifkan cloud dengan aman, diperlukan konfigurasi Supabase/Firebase dan pengujian pemulihan data terlebih dahulu.</p><button class="btn secondary" id="goSettings">Buka cadangan & pengaturan</button></section>';$('#goSettings').onclick=()=>nav('settings')}
+let sbClient=null;
+const SB_URL='https://zlukagcjmjsqtdozspjx.supabase.co';
+const SB_KEY='sb_publishable_mKMFH_FLeahVbf_MVUCueg_Sk-HLKx5';
+async function loadSupabase(){
+ if(window.supabase?.createClient)return window.supabase.createClient(SB_URL,SB_KEY);
+ if(!window.__supabaseSdkPromise){
+  window.__supabaseSdkPromise=new Promise((resolve,reject)=>{
+   const s=document.createElement('script');
+   s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+   s.onload=()=>window.supabase?.createClient?resolve(true):reject(new Error('SDK Supabase tidak tersedia'));
+   s.onerror=()=>reject(new Error('Tidak dapat memuat pustaka Supabase. Periksa koneksi internet.'));
+   document.head.appendChild(s);
+  });
+ }
+ await window.__supabaseSdkPromise;
+ return window.supabase.createClient(SB_URL,SB_KEY);
+}
+async function localSnapshot(){
+ let data={};
+ for(const name of ['materials','catalog','orders','settings','expenses'])data[name]=await all(name);
+ return {app:'Sistem Usaha Produksi',version:'4.1.0',created_at:new Date().toISOString(),data};
+}
+async function restoreSnapshot(payload){
+ if(!payload?.data)throw new Error('Format data cloud tidak dikenali');
+ for(const name of ['materials','catalog','orders','settings','expenses']){
+  await clearStore(name);
+  for(const item of (payload.data[name]||[]))await put(name,item);
+ }
+}
+async function cloud(){
+ $('#main').innerHTML=head('Cloud & multi-user','Cadangan online aman per akun Supabase')+
+ '<section class="card"><div id="cloudState" class="pill warn">Memeriksa koneksi…</div><div id="cloudBody" style="margin-top:14px">Memuat layanan cloud…</div></section>'+
+ '<section class="card" style="margin-top:14px"><h3 class="sectiontitle">Cara kerja dan keamanan</h3><ul><li>Data utama tetap tersimpan di HP seperti sebelumnya.</li><li>Upload membuat cadangan cloud dan memperbarui ruang kerja akun ini.</li><li>Pemulihan mengganti data lokal dengan data cloud setelah konfirmasi.</li><li>Setiap akun hanya dapat mengakses datanya sendiri melalui RLS.</li></ul><p class="v41small">Sinkronisasi otomatis real-time antarperangkat belum diaktifkan. Gunakan upload dan pulihkan secara manual.</p></section>';
+ try{
+  sbClient=await loadSupabase();
+  const {data:{session},error}=await sbClient.auth.getSession();
+  if(error)throw error;
+  drawCloud(session?.user||null);
+ }catch(err){
+  $('#cloudState').className='pill red';$('#cloudState').textContent='Belum terhubung';
+  $('#cloudBody').innerHTML='<p>'+e(err.message)+'</p><p class="v41small">Pastikan internet aktif dan SQL schema V4.1 sudah dijalankan di Supabase SQL Editor.</p>';
+ }
+}
+function drawCloud(user){
+ const state=$('#cloudState'),body=$('#cloudBody');if(!state||!body)return;
+ if(!user){
+  state.className='pill warn';state.textContent='Belum login';
+  body.innerHTML='<h3 class="sectiontitle">Masuk atau daftar akun</h3><div class="v41form"><div class="full"><label>Email</label><input id="sbEmail" type="email" autocomplete="email" placeholder="nama@email.com"></div><div class="full"><label>Password</label><input id="sbPassword" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></div></div><div class="v41actions"><button class="btn" id="sbLogin">Masuk</button><button class="btn secondary" id="sbSignup">Daftar akun</button></div><p class="v41small">Jika pendaftaran meminta verifikasi, buka email untuk mengonfirmasi akun terlebih dahulu.</p>';
+  const credentials=()=>({email:$('#sbEmail').value.trim(),password:$('#sbPassword').value});
+  $('#sbLogin').onclick=async()=>{const c=credentials();if(!c.email||!c.password)return toast('Isi email dan password');const b=$('#sbLogin');b.disabled=true;try{const {data,error}=await sbClient.auth.signInWithPassword(c);if(error)throw error;drawCloud(data.user)}catch(err){alert('Gagal masuk: '+err.message)}finally{b.disabled=false}};
+  $('#sbSignup').onclick=async()=>{const c=credentials();if(!c.email||c.password.length<6)return toast('Isi email dan password minimal 6 karakter');const b=$('#sbSignup');b.disabled=true;try{const {data,error}=await sbClient.auth.signUp(c);if(error)throw error;if(data.session)drawCloud(data.user);else alert('Pendaftaran berhasil. Periksa email untuk verifikasi, lalu masuk kembali.')}catch(err){alert('Gagal daftar: '+err.message)}finally{b.disabled=false}};
+  return;
+ }
+ state.className='pill';state.textContent='Login: '+user.email;
+ body.innerHTML='<p>Akun aktif: <b>'+e(user.email)+'</b></p><div class="v41actions"><button class="btn" id="sbUpload">Cadangkan & kirim ke cloud</button><button class="btn secondary" id="sbRestore">Pulihkan dari cloud</button><button class="btn outline" id="sbLogout">Keluar akun</button></div><div id="sbMsg" class="v41small" style="margin-top:12px">Data lokal tidak berubah sampai kamu memilih pemulihan.</div>';
+ $('#sbUpload').onclick=async()=>{const b=$('#sbUpload'),msg=$('#sbMsg');b.disabled=true;try{
+  const snap=await localSnapshot();
+  const {error:backupError}=await sbClient.from('user_backups').insert({user_id:user.id,backup_name:'Cadangan '+new Date().toLocaleString('id-ID'),app_data:snap});
+  if(backupError)throw backupError;
+  const {error}=await sbClient.from('user_workspaces').upsert({user_id:user.id,app_data:snap,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error)throw error;
+  msg.textContent='Berhasil: cadangan tersimpan dan ruang kerja cloud diperbarui.';
+ }catch(err){msg.textContent='Gagal mengirim: '+err.message}finally{b.disabled=false}};
+ $('#sbRestore').onclick=async()=>{if(!confirm('Pulihkan data cloud? Data lokal saat ini akan diganti. Buat cadangan lokal terlebih dahulu.'))return;const b=$('#sbRestore'),msg=$('#sbMsg');b.disabled=true;try{
+  const {data,error}=await sbClient.from('user_workspaces').select('app_data').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;if(!data?.app_data)throw new Error('Belum ada data ruang kerja di cloud. Upload dari perangkat yang memiliki data terlebih dahulu.');
+  const local=await localSnapshot();
+  const {error:backupError}=await sbClient.from('user_backups').insert({user_id:user.id,backup_name:'Sebelum pemulihan '+new Date().toLocaleString('id-ID'),app_data:local});
+  if(backupError)throw backupError;
+  await restoreSnapshot(data.app_data);msg.textContent='Pemulihan selesai. Memuat ulang tampilan…';nav('dashboard');
+ }catch(err){msg.textContent='Gagal memulihkan: '+err.message}finally{b.disabled=false}};
+ $('#sbLogout').onclick=async()=>{const {error}=await sbClient.auth.signOut();if(error)alert(error.message);else drawCloud(null)};
+}
 })();
