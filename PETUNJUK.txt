@@ -1,0 +1,7 @@
+APLIKASI MANAJEMEN USAHA LEMARI ALUMINIUM - VERSI 2
+
+Fitur: ukuran customer P x L x T, data bahan lembaran dan bulat/pipa, stok awal, kebutuhan bahan per model, catat produksi untuk memotong stok otomatis, riwayat pemakaian, HPP dan keuntungan.
+
+Deploy Netlify: hubungkan repositori GitHub ini ke Netlify. Publish directory: . (root). Build command dikosongkan.
+
+Catatan: untuk pemotongan stok otomatis, satuan kebutuhan dan satuan stok harus sama. Data disimpan lokal pada browser/perangkat; lakukan backup berkala dari aplikasi.
