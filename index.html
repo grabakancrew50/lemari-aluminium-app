@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 .model-info{padding:11px}.model-info h3{margin:0 0 5px}.model-info p{margin:0 0 10px;color:var(--muted);font-size:12px;min-height:32px}
 .model-info button{width:100%}
 @media(max-width:390px){.catalog-grid{grid-template-columns:1fr}}
-</style>
+.uploaded-photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.uploaded-photo img{width:100%;height:175px;object-fit:cover;display:block;background:#edf3ef}.uploaded-photo .model-info{padding:10px}</style>
 </head>
 <body>
 <header><h1>LEMARI ALUMINIUM</h1><p>Kalkulator ukuran • bahan • stok • HPP • keuntungan</p></header>
@@ -88,6 +88,18 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="model-art"><svg viewBox="0 0 220 170" role="img" aria-label="Lemari custom banyak laci"><rect x="35" y="12" width="150" height="146" rx="3" fill="#d9e2df" stroke="#53665c" stroke-width="3"/><path d="M42 48h136M42 84h136M42 120h136" stroke="#53665c" stroke-width="2"/><path d="M110 14v32M110 50v32M110 86v32M110 122v34" stroke="#53665c" stroke-width="2"/><path d="M78 29h12m40 0h12M78 65h12m40 0h12M78 101h12m40 0h12M78 137h12m40 0h12" stroke="#64766d" stroke-width="3" stroke-linecap="round"/></svg></div>
 <div class="model-info"><h3>Custom / laci</h3><p>Contoh susunan kompartemen dan laci yang dapat diubah sesuai permintaan.</p><button class="primary" onclick="chooseCatalogModel('Custom')">Pilih sebagai custom</button></div></div>
 </div></div>
+
+<div class="card">
+<h2>Foto model lemari milik usaha</h2>
+<p class="muted">Upload foto hasil produksi atau contoh model sendiri agar bisa ditunjukkan kepada customer.</p>
+<div class="grid">
+<div class="field full"><label>Nama / judul model</label><input id="catalogPhotoName" maxlength="60" placeholder="Contoh: Lemari 2 pintu motif kayu"></div>
+<div class="field full"><label>Pilih foto dari galeri HP</label><input id="catalogUpload" type="file" accept="image/*"></div>
+</div>
+<div class="actions"><button class="primary" type="button" onclick="saveCatalogPhoto()">Simpan foto ke katalog</button></div>
+<p class="muted">Foto diperkecil otomatis. Maksimal 20 foto. Foto tersimpan di browser HP ini, bukan di server.</p>
+<div id="uploadedCatalog" class="catalog-grid"></div>
+</div>
 <div class="note">Gambar merupakan ilustrasi contoh bentuk, bukan gambar teknik produksi. Ukuran dan detail akhir perlu dikonfirmasi sebelum dibuat.</div>
 </section>
 <section id="customer" class="active">
@@ -190,6 +202,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <script>
 const KEY='lemariAluminiumManagerV2';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"materials":[],"bom":[],"history":[]}');
+if(!Array.isArray(db.catalogPhotos)) db.catalogPhotos=[];
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
 function rupiah(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -213,6 +226,40 @@ function bomFor(model){return db.bom.filter(b=>b.model===model).map(b=>({...b,ma
 function bomCost(model){return bomFor(model).reduce((s,b)=>s+b.qty*b.material.price,0)}
 function renderBom(){bomList.innerHTML=db.bom.length?['2 Pintu','3 Pintu','Sliding','Lemari dapur','Custom'].map(model=>{let arr=bomFor(model);if(!arr.length)return '';return `<h3>${esc(model)}</h3>${arr.map(b=>`<div class="item"><div class="itemtop"><div><b>${esc(b.material.name)}</b><div class="muted">${b.qty} ${esc(b.unit)} per unit • stok tersedia ${b.material.stock} ${esc(b.material.unit)}</div><b>${rupiah(b.qty*b.material.price)} / unit</b></div><button class="danger" onclick="removeBom(${b.id})">Hapus</button></div></div>`).join('')}<p><b>Total biaya bahan: ${rupiah(bomCost(model))} / unit</b></p>`}).join(''):'<p class="muted">Belum ada daftar kebutuhan bahan.</p>'}
 function removeBom(id){db.bom=db.bom.filter(b=>b.id!==id);save()}
+
+function saveCatalogPhoto(){
+ const input=document.getElementById('catalogUpload'),file=input.files&&input.files[0],name=document.getElementById('catalogPhotoName').value.trim()||'Model lemari saya';
+ if(!file)return alert('Pilih foto dari galeri HP terlebih dahulu.');
+ if(!file.type.startsWith('image/'))return alert('File harus berupa foto/gambar.');
+ if(db.catalogPhotos.length>=20)return alert('Katalog sudah mencapai batas 20 foto. Hapus foto lama untuk menambah foto baru.');
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const img=new Image();
+  img.onload=()=>{
+   const max=1000,scale=Math.min(1,max/Math.max(img.width,img.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+   const data=canvas.toDataURL('image/jpeg',0.76);
+   if(JSON.stringify(db).length+data.length>4200000)return alert('Penyimpanan browser hampir penuh. Hapus beberapa foto atau unduh backup data terlebih dahulu.');
+   db.catalogPhotos.push({id:Date.now(),name,data});
+   try{localStorage.setItem(KEY,JSON.stringify(db));input.value='';document.getElementById('catalogPhotoName').value='';renderUploadedCatalog();alert('Foto berhasil disimpan ke katalog di HP ini.');}
+   catch(e){alert('Penyimpanan penuh. Hapus beberapa foto lalu coba lagi.');}
+  };
+  img.onerror=()=>alert('Foto tidak dapat dibaca. Coba pilih foto lain.');
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
+function deleteCatalogPhoto(id){
+ if(!confirm('Hapus foto model ini dari katalog?'))return;
+ db.catalogPhotos=db.catalogPhotos.filter(p=>p.id!==id);
+ localStorage.setItem(KEY,JSON.stringify(db));renderUploadedCatalog();
+}
+function renderUploadedCatalog(){
+ const el=document.getElementById('uploadedCatalog');if(!el)return;
+ el.innerHTML=(db.catalogPhotos||[]).map(p=>'<div class="uploaded-photo"><img src="'+p.data+'" alt="Foto '+esc(p.name)+'"><div class="model-info"><h3>'+esc(p.name)+'</h3><button class="secondary" type="button" onclick="deleteCatalogPhoto('+Number(p.id)+')">Hapus foto</button></div></div>').join('')||'<p class="muted">Belum ada foto pribadi. Foto yang kamu upload akan muncul di sini.</p>';
+}
+
 function chooseCatalogModel(model){document.getElementById('custModel').value=model;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='customer'));document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id==='customer'));document.getElementById('custP').focus();}
 function showCustomer(){let name=custName.value||'Customer',model=custModel.value,u=custUnit.value,p=custP.value,l=custL.value,t=custT.value,q=custQty.value||1;if(!p||!l||!t)return alert('Isi panjang, lebar, dan tinggi.');customerResult.innerHTML=`<b>Spesifikasi pesanan</b><br>Customer: ${esc(name)}<br>Model: ${esc(model)}<br><strong style="font-size:20px">${p} × ${l} × ${t} ${esc(u)}</strong><br>Jumlah: ${q} unit<br>Catatan: ${esc(custNote.value||'-')}`}
 function printCustomer(){showCustomer();window.print()}
@@ -226,6 +273,7 @@ priceModel.addEventListener('change',()=>{costBom.innerHTML=bomFor(priceModel.va
 function backupData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-lemari-aluminium.json';a.click();URL.revokeObjectURL(a.href)}
 function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.materials||!x.bom||!x.history)throw 0;db=x;save();alert('Backup berhasil dipulihkan.')}catch(_){alert('File backup tidak valid.')}};r.readAsText(f)}
 renderAll();
+renderUploadedCatalog();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
