@@ -2,13 +2,63 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#155e4b"><meta name="description" content="Sistem Usaha Produksi V3.7 — kalkulator, stok, katalog, pesanan dan laporan">
+<meta name="theme-color" content="#111916"><meta name="description" content="Sistem Usaha Produksi V3.7 — kalkulator, stok, katalog, pesanan dan laporan">
 <link rel="manifest" href="manifest.json"><title>Sistem Usaha Produksi V3.7</title>
 <style>
 :root{--green:#123f39;--green2:#167d70;--mint:#e7f3ef;--bg:#f3f6f5;--ink:#172b2a;--muted:#687b79;--line:#dce8e5;--white:#fff;--red:#b93838;--amber:#9b6812;--shadow:0 10px 30px #123f3910}
 *{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle at 12% 8%,#d8ebe5 0,transparent 28%),radial-gradient(circle at 92% 30%,#e5eee9 0,transparent 25%),repeating-linear-gradient(135deg,#ffffff30 0,#ffffff30 1px,transparent 1px,transparent 18px);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:64px;background:linear-gradient(115deg,#103b36 0%,#155e56 55%,#218675 100%);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #12382b25}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brandmark{width:36px;height:36px;border-radius:11px;background:#ffffff20;display:grid;place-items:center;font-size:20px}.top-actions{display:flex;gap:8px}.top-actions button{border:1px solid #ffffff55;background:#ffffff15;color:white;border-radius:10px;padding:8px 11px}.layout{display:grid;grid-template-columns:232px minmax(0,1fr);max-width:1500px;margin:auto}.sidebar{padding:18px 12px;border-right:1px solid var(--line);min-height:calc(100vh - 64px);background:linear-gradient(180deg,#fbfefd 0%,#f2f8f5 100%)}.navlabel{font-size:11px;letter-spacing:.09em;color:#8b9891;font-weight:800;padding:12px 12px 7px}.navbtn{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:11px;color:#53635a;margin:2px 0;font-weight:650}.navbtn.active,.navbtn:hover{background:var(--mint);color:var(--green)}.navicon{width:22px;text-align:center;font-size:17px}.main{padding:24px;min-width:0}.pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}.pagehead h1{font-size:25px;margin:0 0 4px;letter-spacing:-.03em}.sub{color:var(--muted);font-size:13px}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:white;font-weight:700}.btn:hover{background:var(--green2)}.btn.secondary{background:#eaf1ed;color:var(--green)}.btn.outline{background:white;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#fff0ef;color:var(--red)}.btn.small{padding:7px 10px;font-size:13px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,#ffffff 0%,#fbfefd 100%);border:1px solid #dce9e5;border-radius:19px;padding:18px;box-shadow:0 12px 32px #153e3510, inset 0 1px 0 #ffffff;min-width:0}.statlabel{font-size:12px;color:var(--muted);font-weight:650}.statvalue{font-size:24px;font-weight:850;letter-spacing:-.03em;margin-top:6px}.statnote{font-size:11px;color:#87948c;margin-top:3px}.two{grid-template-columns:1.15fr .85fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.sectiontitle{font-size:16px;font-weight:800;margin:0 0 13px}.quickgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.quick{border:1px solid #dce9e5;border-radius:16px;background:linear-gradient(145deg,#fff,#f8fcfa);padding:14px;text-align:left;min-height:90px;box-shadow:0 5px 18px #153e3509}.quick b{display:block;margin-top:8px}.quick span{font-size:22px}.quick:hover{border-color:#9dc8b4;background:#fbfefc}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:12px;font-weight:750;color:#526158}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #dce5df;border-radius:10px;padding:10px 11px;background:white;color:var(--ink);outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#60a88a;box-shadow:0 0 0 3px #21866a15}.field textarea{min-height:78px;resize:vertical}.full{grid-column:1/-1}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:13px}.toolbar .search{max-width:320px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:white}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px 12px;border-bottom:1px solid #edf1ee;text-align:left;font-size:13px;vertical-align:middle}th{background:#f7faf8;color:#65736b;font-size:11px;text-transform:uppercase;letter-spacing:.04em}tr:last-child td{border-bottom:0}.money{font-variant-numeric:tabular-nums;white-space:nowrap}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:99px;padding:4px 8px;font-size:11px;font-weight:750;background:#edf4ef;color:var(--green)}.pill.warn{background:#fff5df;color:var(--amber)}.pill.red{background:#fff0ef;color:var(--red)}.empty{padding:28px;text-align:center;color:var(--muted)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.resultbox{background:var(--mint);border:1px solid #d2e8dc;border-radius:14px;padding:15px}.resultbig{font-size:26px;font-weight:900;color:var(--green)}.materialrow{display:grid;grid-template-columns:2fr .7fr .8fr auto;gap:8px;align-items:end;margin:8px 0}.materialrow input,.materialrow select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px}.thumb{width:64px;height:52px;object-fit:cover;border-radius:8px;background:#edf2ee}.modelgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.modelcard{padding:0;overflow:hidden}.modelcard img{width:100%;height:145px;object-fit:cover;background:#edf2ee;display:block}.modelbody{padding:13px}.modalback{position:fixed;inset:0;background:#0b1c14a8;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{background:white;border-radius:17px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}.modal h2{font-size:19px;margin:0 0 15px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17241f;color:white;padding:11px 16px;border-radius:11px;z-index:60;box-shadow:0 6px 22px #0003;display:none;max-width:90vw}.toast.show{display:block}.hide{display:none!important}.note{padding:12px 14px;background:#fff8e8;border:1px solid #f0dfb7;border-radius:12px;color:#72521a;font-size:12px}.footer{padding:22px 0;color:#8a978f;font-size:11px}.statusbar{display:none}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;bottom:0;left:0;right:0;z-index:20;min-height:0;height:67px;border-right:0;border-top:1px solid var(--line);display:flex;overflow-x:auto;padding:5px 7px;background:#fff;gap:3px}.navlabel{display:none}.navbtn{min-width:68px;width:auto;flex-direction:column;justify-content:center;gap:2px;padding:5px 8px;margin:0;font-size:10px}.navicon{font-size:18px}.main{padding:17px 13px 86px}.topbar{height:57px;padding:0 13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:1fr}.modelgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pagehead h1{font-size:22px}.top-actions button{padding:7px 9px;font-size:12px}}
 @media(max-width:430px){.fieldgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.materialrow{grid-template-columns:1fr 1fr}.materialrow .wide{grid-column:1/-1}.modelgrid{grid-template-columns:1fr 1fr}.modelcard img{height:115px}.statvalue{font-size:21px}}
+
+/* INDUSTRIAL LUXURY DARK THEME */
+:root{color-scheme:dark;--green:#c5a66a;--green2:#e0c487;--mint:#282b25;--bg:#111614;--ink:#e8e5dc;--muted:#a5aaa0;--line:#3b4038;--white:#1b211e;--red:#f07870;--amber:#d9b36c;--shadow:0 12px 34px #0006}
+body{background-color:#111614;background-image:radial-gradient(ellipse at 12% 0%,#29372f 0,transparent 34%),radial-gradient(ellipse at 95% 22%,#29271f 0,transparent 30%),repeating-linear-gradient(135deg,#d4b87908 0,#d4b87908 1px,transparent 1px,transparent 22px);color:var(--ink)}
+.topbar{background:linear-gradient(110deg,#0a100e 0%,#18221d 58%,#28251d 100%);border-bottom:1px solid #8c7447;box-shadow:0 5px 24px #0008}
+.brandmark{background:linear-gradient(145deg,#b99b5d,#6d5934);color:#111614}
+.top-actions button{border-color:#9c8556;background:#ffffff0c;color:#e8d7ae}
+.sidebar{background:linear-gradient(180deg,#171e1a,#121714);border-color:#3d4036}
+.navlabel{color:#a18d63}
+.navbtn{color:#b8b9ae}
+.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,#3b3527,#292b24);color:#e2c98e;box-shadow:inset 3px 0 #c5a66a}
+.main{background:transparent}
+.pagehead h1,.sectiontitle{color:#f0eadb}
+.sub,.muted{color:#a5aaa0}
+.card{background:linear-gradient(145deg,#202722,#191f1b);border:1px solid #45483c;box-shadow:0 12px 32px #0005,inset 0 1px #ffffff08}
+.statlabel,.field label{color:#b8b6a9}
+.statvalue{color:#e5d4a8}
+.statnote{color:#a4a497}
+.quick{border:1px solid #4a493d;background:linear-gradient(145deg,#242a25,#1b211d);color:#e8e5dc;box-shadow:0 7px 20px #0004}
+.quick:hover{border-color:#b99b5d;background:linear-gradient(145deg,#302d23,#222720)}
+.btn{background:linear-gradient(135deg,#b99b5d,#8c7140);color:#141713}
+.btn:hover{background:linear-gradient(135deg,#d3b978,#aa8a4d)}
+.btn.secondary{background:#34372d;color:#e4d2a4;border:1px solid #62563b}
+.btn.outline{background:#202722;border:1px solid #575747;color:#e8e5dc}
+.btn.danger{background:#422724;color:#ffaaa2;border:1px solid #75433c}
+.field input,.field select,.field textarea,.search,.materialrow input,.materialrow select{background:#151b18;color:#eee9dd;border-color:#454b42}
+.field input::placeholder,.field textarea::placeholder,.search::placeholder{color:#858b81}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#c5a66a;box-shadow:0 0 0 3px #c5a66a20}
+.tablewrap{background:#1a211d;border-color:#41473e}
+table{color:#e8e5dc}
+th{background:#252c26;color:#c9b783}
+td{border-color:#343b34}
+tr:last-child td{border-bottom:0}
+.pill{background:#303b31;color:#d5c18e}
+.pill.warn{background:#463a24;color:#e6c47c}
+.pill.red{background:#452b29;color:#ffaaa2}
+.resultbox{background:linear-gradient(145deg,#302e24,#252a23);border:1px solid #74613c;color:#eee4ca}
+.resultbig{color:#e0c487}
+.thumb,.modelcard img{background:#242b26}
+.modelcard{background:#1c231f;border:1px solid #41473e}
+.modalback{background:#000b}
+.modal{background:#1c231f;border:1px solid #55503d;color:#e8e5dc}
+.modal h2{color:#f0e5ca}
+.toast{background:#d0b477;color:#151813}
+.note{background:#3a3222;border-color:#675538;color:#e6d3a7}
+.footer{color:#92978c}
+.empty{color:#a5aaa0}
+@media(max-width:900px){.sidebar{background:#171e1a;border-top:1px solid #61543a;box-shadow:0 -8px 25px #0007}.navbtn{color:#b8b9ae}.navbtn.active,.navbtn:hover{background:#393426;color:#e2c98e;box-shadow:inset 0 2px #c5a66a}.topbar{background:linear-gradient(110deg,#0a100e,#20251e)}}
+@media(max-width:430px){.card{padding:15px}}
+
 </style></head>
 <body><div class="app"><header class="topbar"><div class="brand"><div class="brandmark">⚒</div><div><div>SISTEM USAHA PRODUKSI</div><div style="font-size:10px;font-weight:500;opacity:.8">VERSI 3.7</div></div></div><div class="top-actions"><button id="backupTop">Cadangkan</button><button id="installBtn" class="hide">Pasang</button></div></header>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="navlabel">MENU UTAMA</div><button class="navbtn active" data-page="dashboard"><span class="navicon">▦</span>Dashboard</button><button class="navbtn" data-page="calculator"><span class="navicon">🧮</span>Kalkulator</button><button class="navbtn" data-page="inventory"><span class="navicon">▤</span>Stok bahan</button><button class="navbtn" data-page="catalog"><span class="navicon">▧</span>Katalog</button><button class="navbtn" data-page="orders"><span class="navicon">🧾</span>Pesanan</button><button class="navbtn" data-page="reports"><span class="navicon">▥</span>Laporan</button><button class="navbtn" data-page="settings"><span class="navicon">⚙</span>Pengaturan</button></aside><main class="main" id="main"></main></div></div>
