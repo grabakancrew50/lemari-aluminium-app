@@ -60,7 +60,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <header><h1 id="appTitle">SISTEM USAHA PRODUKSI</h1><p id="appSubtitle">Pilih jenis produk: aluminium, pagar, kanopi, neon box, rombong, dan box sound</p></header>
 <nav id="tabs" style="display:none">
 <button data-tab="home">Beranda</button>
-<button data-tab="catalog">Katalog Model</button>
+<button data-tab="catalog">Katalog Foto & Model</button>
 <button class="active" data-tab="customer">Ukuran / Proyek</button>
 <button data-tab="materials">Bahan & Stok</button>
 <button data-tab="bom">Kebutuhan Bahan</button>
@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 
 <section id="catalog">
 <div class="card">
-<h2>Katalog contoh model lemari</h2>
+<h2 id="catalogHeading">Katalog contoh model lemari</h2>
 <p class="muted">Pilih contoh model untuk melihat gambaran bentuk dan memasukkannya ke data ukuran customer. Ukuran, warna, jumlah rak, dan pembagian pintu bisa disesuaikan.</p>
 <div class="catalog-grid">
 <div class="model-card">
@@ -112,11 +112,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 </div></div>
 
 <div class="card">
-<h2>Foto model lemari milik usaha</h2>
+<h2>Foto produk milik usaha</h2>
 <p class="muted">Upload foto hasil produksi atau contoh model sendiri agar bisa ditunjukkan kepada customer.</p>
 <div class="grid">
 <div class="field full"><label>Nama / judul model</label><input id="catalogPhotoName" maxlength="60" placeholder="Contoh: Lemari 2 pintu motif kayu"></div>
-<div class="field full"><label>Pilih foto dari galeri HP</label><input id="catalogUpload" type="file" accept="image/*"></div>
+<div class="field full"><label>Pilih foto produk dari galeri HP</label><input id="catalogUpload" type="file" accept="image/*"></div>
 </div>
 <div class="actions"><button class="primary" type="button" onclick="saveCatalogPhoto()">Simpan foto ke katalog</button></div>
 <p class="muted">Foto diperkecil otomatis. Maksimal 20 foto. Foto tersimpan di browser HP ini, bukan di server.</p><div class="actions"><button class="secondary" type="button" onclick="shareCatalogFile()">Bagikan katalog foto</button></div>
@@ -287,7 +287,7 @@ const BUSINESS_TYPES={
 let currentBusiness=db.activeBusiness||'aluminium';
 function allModels(){return [...new Set(Object.values(BUSINESS_TYPES).flatMap(x=>x.models).concat(['2 Pintu','3 Pintu','Sliding','Lemari dapur','Custom']))]}
 function refreshModelOptions(){const models=BUSINESS_TYPES[currentBusiness].models;['custModel','bomModel','prodModel','priceModel','qModel'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=models.map(m=>'<option>'+esc(m)+'</option>').join('');if(models.includes(old))el.value=old;});}
-function selectBusiness(key){if(!BUSINESS_TYPES[key])return;currentBusiness=key;db.activeBusiness=key;localStorage.setItem(KEY,JSON.stringify(db));refreshModelOptions();document.getElementById('appTitle').textContent=BUSINESS_TYPES[key].label.toUpperCase();document.getElementById('appSubtitle').textContent='Kalkulator ukuran • bahan • stok • HPP • keuntungan • pesanan';document.getElementById('customerHeading').textContent='Ukuran / Spesifikasi '+BUSINESS_TYPES[key].label;document.getElementById('quoteHeading').textContent='Penawaran harga • '+BUSINESS_TYPES[key].label;document.getElementById('tabs').style.display='flex';showTab('customer');}
+function selectBusiness(key){if(!BUSINESS_TYPES[key])return;currentBusiness=key;db.activeBusiness=key;localStorage.setItem(KEY,JSON.stringify(db));refreshModelOptions();document.getElementById('appTitle').textContent=BUSINESS_TYPES[key].label.toUpperCase();document.getElementById('appSubtitle').textContent='Kalkulator ukuran • bahan • stok • HPP • keuntungan • pesanan';document.getElementById('customerHeading').textContent='Ukuran / Spesifikasi '+BUSINESS_TYPES[key].label;document.getElementById('quoteHeading').textContent='Penawaran harga • '+BUSINESS_TYPES[key].label;document.getElementById('catalogHeading').textContent='Katalog '+BUSINESS_TYPES[key].label;document.getElementById('tabs').style.display='flex';showTab('customer');}
 function showTab(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===id));renderAll();}
 function goHome(){document.getElementById('tabs').style.display='none';document.getElementById('appTitle').textContent='SISTEM USAHA PRODUKSI';document.getElementById('appSubtitle').textContent='Pilih jenis produk yang ingin dibuat';showTab('home');}
 
@@ -358,7 +358,7 @@ function saveCatalogPhoto(){
    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
    const data=canvas.toDataURL('image/jpeg',0.76);
    if(JSON.stringify(db).length+data.length>4200000)return alert('Penyimpanan browser hampir penuh. Hapus beberapa foto atau unduh backup data terlebih dahulu.');
-   db.catalogPhotos.push({id:Date.now(),name,data});
+   db.catalogPhotos.push({id:Date.now(),name,data,business:currentBusiness});
    try{localStorage.setItem(KEY,JSON.stringify(db));input.value='';document.getElementById('catalogPhotoName').value='';renderUploadedCatalog();alert('Foto berhasil disimpan ke katalog di HP ini.');}
    catch(e){alert('Penyimpanan penuh. Hapus beberapa foto lalu coba lagi.');}
   };
@@ -367,7 +367,7 @@ function saveCatalogPhoto(){
  };
  reader.readAsDataURL(file);
 }
-function shareCatalogFile(){if(!db.catalogPhotos.length)return alert('Belum ada foto di katalog.');const cards=db.catalogPhotos.map(p=>'<article><img src="'+p.data+'"><h2>'+esc(p.name)+'</h2></article>').join('');const html='<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Katalog Lemari Aluminium</title><style>body{font:16px Arial;background:#f3f6f4;margin:0;padding:16px;color:#17221c}h1{color:#126b43}article{background:white;padding:12px;border-radius:12px;margin:14px 0}img{width:100%;max-height:480px;object-fit:contain}</style><h1>Katalog Model Lemari Aluminium</h1>'+cards+'</html>';const file=new File([html],'katalog-lemari-aluminium.html',{type:'text/html'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Katalog Lemari Aluminium',text:'Katalog model lemari aluminium'}).catch(()=>{})}else{const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));const a=document.createElement('a');a.href=u;a.download='katalog-lemari-aluminium.html';a.click();URL.revokeObjectURL(u);alert('File katalog diunduh. Kirim file HTML ini ke pelanggan melalui WhatsApp.')}}
+function shareCatalogFile(){if(!db.catalogPhotos.some(p=>(p.business||'aluminium')===currentBusiness))return alert('Belum ada foto untuk kategori ini.');const cards=db.catalogPhotos.filter(p=>(p.business||'aluminium')===currentBusiness).map(p=>'<article><img src="'+p.data+'"><h2>'+esc(p.name)+'</h2></article>').join('');const html='<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Katalog Lemari Aluminium</title><style>body{font:16px Arial;background:#f3f6f4;margin:0;padding:16px;color:#17221c}h1{color:#126b43}article{background:white;padding:12px;border-radius:12px;margin:14px 0}img{width:100%;max-height:480px;object-fit:contain}</style><h1>Katalog Model Lemari Aluminium</h1>'+cards+'</html>';const file=new File([html],'katalog-lemari-aluminium.html',{type:'text/html'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Katalog Lemari Aluminium',text:'Katalog model lemari aluminium'}).catch(()=>{})}else{const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));const a=document.createElement('a');a.href=u;a.download='katalog-lemari-aluminium.html';a.click();URL.revokeObjectURL(u);alert('File katalog diunduh. Kirim file HTML ini ke pelanggan melalui WhatsApp.')}}
 function deleteCatalogPhoto(id){
  if(!confirm('Hapus foto model ini dari katalog?'))return;
  db.catalogPhotos=db.catalogPhotos.filter(p=>p.id!==id);
@@ -375,7 +375,7 @@ function deleteCatalogPhoto(id){
 }
 function renderUploadedCatalog(){
  const el=document.getElementById('uploadedCatalog');if(!el)return;
- el.innerHTML=(db.catalogPhotos||[]).map(p=>'<div class="uploaded-photo"><img src="'+p.data+'" alt="Foto '+esc(p.name)+'"><div class="model-info"><h3>'+esc(p.name)+'</h3><button class="secondary" type="button" onclick="deleteCatalogPhoto('+Number(p.id)+')">Hapus foto</button></div></div>').join('')||'<p class="muted">Belum ada foto pribadi. Foto yang kamu upload akan muncul di sini.</p>';
+ el.innerHTML=(db.catalogPhotos||[]).filter(p=>(p.business||'aluminium')===currentBusiness).map(p=>'<div class="uploaded-photo"><img src="'+p.data+'" alt="Foto '+esc(p.name)+'"><div class="model-info"><h3>'+esc(p.name)+'</h3><button class="secondary" type="button" onclick="deleteCatalogPhoto('+Number(p.id)+')">Hapus foto</button></div></div>').join('')||'<p class="muted">Belum ada foto pribadi. Foto yang kamu upload akan muncul di sini.</p>';
 }
 
 function chooseCatalogModel(model){if(!BUSINESS_TYPES[currentBusiness].models.includes(model))return;document.getElementById('custModel').value=model;showTab('customer');document.getElementById('custP').focus();}
@@ -403,7 +403,7 @@ function makeQuote(){
  const material=bomCost(v.model), laborN=moneyVal('labor'), packingN=moneyVal('packing'), shipN=moneyVal('shipping'), otherN=moneyVal('otherCost'), feeN=moneyVal('fee');
  const hpp=material+laborN+packingN+shipN+otherN,subtotal=v.sell*v.qty+v.delivery,dpValue=subtotal*v.dp/100,profit=(v.sell-hpp-v.sell*feeN/100)*v.qty+v.delivery;
  lastQuote={...v,material,hpp,subtotal,dpValue,remaining:subtotal-dpValue,profit,created:new Date().toISOString()};
- quoteResult.innerHTML='<div class="quote-sheet"><h3>PENAWARAN ${BUSINESS_TYPES[currentBusiness].label.toUpperCase()}</h3><b>'+esc(v.name)+'</b><hr>Model: '+esc(v.model)+'<br>Ukuran: '+v.p+' × '+v.l+' × '+v.t+' cm<br>Jumlah: '+v.qty+' unit<br>Spesifikasi: '+esc(v.note||'-')+'<hr>Harga: '+rupiah(v.sell)+' × '+v.qty+'<br>Biaya kirim: '+rupiah(v.delivery)+'<h3>Total penawaran: '+rupiah(subtotal)+'</h3>DP '+v.dp+'%: <b>'+rupiah(dpValue)+'</b><br>Sisa pembayaran: '+rupiah(subtotal-dpValue)+'<hr><small>Estimasi biaya bahan per unit: '+rupiah(material)+' • Estimasi keuntungan pesanan: '+rupiah(profit)+'</small></div>';
+ quoteResult.innerHTML='<div class="quote-sheet"><h3>PENAWARAN '+esc(v.businessLabel.toUpperCase())+'</h3><b>'+esc(v.name)+'</b><hr>Model: '+esc(v.model)+'<br>Ukuran: '+v.p+' × '+v.l+' × '+v.t+' cm<br>Jumlah: '+v.qty+' unit<br>Spesifikasi: '+esc(v.note||'-')+'<hr>Harga: '+rupiah(v.sell)+' × '+v.qty+'<br>Biaya kirim: '+rupiah(v.delivery)+'<h3>Total penawaran: '+rupiah(subtotal)+'</h3>DP '+v.dp+'%: <b>'+rupiah(dpValue)+'</b><br>Sisa pembayaran: '+rupiah(subtotal-dpValue)+'<hr><small>Estimasi biaya bahan per unit: '+rupiah(material)+' • Estimasi keuntungan pesanan: '+rupiah(profit)+'</small></div>';
  return lastQuote;
 }
 function quoteText(){
