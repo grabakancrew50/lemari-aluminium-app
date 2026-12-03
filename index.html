@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 .model-info{padding:11px}.model-info h3{margin:0 0 5px}.model-info p{margin:0 0 10px;color:var(--muted);font-size:12px;min-height:32px}
 .model-info button{width:100%}
 @media(max-width:390px){.catalog-grid{grid-template-columns:1fr}}
-.uploaded-photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.uploaded-photo img{width:100%;height:175px;object-fit:cover;display:block;background:#edf3ef}.uploaded-photo .model-info{padding:10px}</style>
+.uploaded-photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.cut-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0;padding:10px;border:1px solid var(--line);border-radius:10px}.quote-sheet{background:#fff;padding:14px;border:1px dashed #9aafa1;border-radius:10px}.status-select{max-width:190px;padding:8px}.metric{font-size:20px;font-weight:750}.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.uploaded-photo img{width:100%;height:175px;object-fit:cover;display:block;background:#edf3ef}.uploaded-photo .model-info{padding:10px}</style>
 </head>
 <body>
 <header><h1>LEMARI ALUMINIUM</h1><p>Kalkulator ukuran • bahan • stok • HPP • keuntungan</p></header>
@@ -61,6 +61,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <button data-tab="bom">Kebutuhan Bahan</button>
 <button data-tab="production">Produksi</button>
 <button data-tab="profit">Harga & Untung</button>
+<button data-tab="quote">Penawaran</button>
+<button data-tab="cut">Potong Bahan</button>
+<button data-tab="orders">Pesanan</button>
+<button data-tab="reports">Laporan</button>
 </nav>
 <main>
 
@@ -192,6 +196,52 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 </div>
 </section>
 
+
+<section id="quote">
+<div class="card">
+<h2>Buat penawaran harga pelanggan</h2>
+<div class="grid">
+<div class="field"><label>Nama pelanggan</label><input id="qName" placeholder="Nama pelanggan"></div>
+<div class="field"><label>Nomor WhatsApp (contoh 62812...)</label><input id="qPhone" inputmode="numeric" placeholder="62812xxxxxxxx"></div>
+<div class="field"><label>Model</label><select id="qModel"><option>2 Pintu</option><option>3 Pintu</option><option>Sliding</option><option>Lemari dapur</option><option>Custom</option></select></div>
+<div class="field"><label>Jumlah unit</label><input id="qQty" type="number" min="1" value="1"></div>
+<div class="field"><label>Panjang (cm)</label><input id="qP" type="number" min="0"></div>
+<div class="field"><label>Lebar (cm)</label><input id="qL" type="number" min="0"></div>
+<div class="field"><label>Tinggi (cm)</label><input id="qT" type="number" min="0"></div>
+<div class="field"><label>Harga jual per unit (Rp)</label><input id="qSell" type="number" min="0" placeholder="Harga yang ditawarkan"></div>
+<div class="field"><label>DP (%)</label><input id="qDp" type="number" min="0" max="100" value="50"></div>
+<div class="field"><label>Biaya kirim total (Rp)</label><input id="qDelivery" type="number" min="0" value="0"></div>
+<div class="field full"><label>Spesifikasi / warna / catatan</label><input id="qNote" placeholder="Warna, kaca, rak, aksesoris, dll."></div>
+</div>
+<div class="actions"><button class="primary" onclick="makeQuote()">Hitung penawaran</button><button class="secondary" onclick="sendQuoteWhatsApp()">Kirim WhatsApp</button><button class="secondary" onclick="printQuote()">Cetak / PDF</button><button class="secondary" onclick="saveQuoteOrder()">Simpan sebagai pesanan</button></div>
+<div class="result" id="quoteResult">Isi data pelanggan dan harga untuk membuat penawaran.</div>
+<p class="muted">Estimasi biaya bahan mengambil resep kebutuhan bahan pada menu Kebutuhan Bahan. Periksa kembali ukuran dan harga sebelum dikirim.</p>
+</div>
+</section>
+<section id="cut">
+<div class="card">
+<h2>Kalkulator potong profil / batang</h2>
+<p class="muted">Menghitung kebutuhan batang berdasarkan panjang potongan. Gunakan satuan yang sama, misalnya cm.</p>
+<div class="grid">
+<div class="field full"><label>Nama bahan</label><input id="cutName" placeholder="Contoh: Profil aluminium 6 meter"></div>
+<div class="field"><label>Panjang 1 batang (cm)</label><input id="cutBar" type="number" min="1" value="600"></div>
+<div class="field"><label>Jumlah jenis potongan</label><input id="cutKinds" type="number" min="1" max="15" value="3"></div>
+<div class="field"><label>Cadangan potongan / waste (%)</label><input id="cutWaste" type="number" min="0" max="50" value="5"></div>
+<div class="field"><label>Harga per batang (Rp)</label><input id="cutPrice" type="number" min="0" value="0"></div>
+</div>
+<div id="cutRows"></div>
+<div class="actions"><button class="secondary" onclick="buildCutRows()">Buat kolom potongan</button><button class="primary" onclick="calculateCuts()">Hitung batang</button></div>
+<div class="result" id="cutResult">Masukkan panjang dan jumlah potongan yang dibutuhkan.</div>
+</div>
+<div class="card"><h2>Catatan konversi stok</h2><p class="warn">Kalkulator ini menghitung jumlah batang secara estimasi berdasarkan total panjang dan waste. Untuk pola potong paling hemat, susun potongan per batang secara manual dan periksa sisa potongan.</p></div>
+</section>
+<section id="orders">
+<div class="card"><h2>Daftar pesanan pelanggan</h2><p class="muted">Pesanan yang disimpan dari penawaran akan muncul di sini. Status bisa diperbarui sesuai progres pekerjaan.</p><div id="ordersList"></div></div>
+</section>
+<section id="reports">
+<div class="card"><h2>Laporan usaha</h2><div id="reportStats" class="stats"></div><div id="reportDetails"></div><div class="actions"><button class="secondary" onclick="exportReport()">Unduh laporan CSV</button></div></div>
+<div class="card"><h2>Riwayat stok masuk / koreksi</h2><div id="stockMoves"></div></div>
+</section>
 <div class="card">
 <h2>Cadangan dan pemulihan data</h2>
 <p class="muted">Data tersimpan di browser HP ini. Buat cadangan secara berkala.</p>
@@ -272,6 +322,42 @@ function renderAll(){renderMaterials();renderBom();renderHistory();renderProduct
 priceModel.addEventListener('change',()=>{costBom.innerHTML=bomFor(priceModel.value).map(b=>`${esc(b.material.name)}: ${b.qty} ${esc(b.unit)} × ${rupiah(b.material.price)}`).join('<br>')||'Belum ada resep bahan untuk model ini.'});
 function backupData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-lemari-aluminium.json';a.click();URL.revokeObjectURL(a.href)}
 function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.materials||!x.bom||!x.history)throw 0;db=x;save();alert('Backup berhasil dipulihkan.')}catch(_){alert('File backup tidak valid.')}};r.readAsText(f)}
+
+/* Fitur operasional tambahan V3 */
+if(!Array.isArray(db.orders)) db.orders=[];
+if(!Array.isArray(db.stockMoves)) db.stockMoves=[];
+let lastQuote=null;
+function moneyVal(id){return Math.max(0,Number(document.getElementById(id)?.value)||0)}
+function makeQuote(){
+ const v={name:qName.value.trim()||'Pelanggan',phone:qPhone.value.trim(),model:qModel.value,qty:Math.max(1,moneyVal('qQty')),p:moneyVal('qP'),l:moneyVal('qL'),t:moneyVal('qT'),sell:moneyVal('qSell'),dp:Math.min(100,moneyVal('qDp')),delivery:moneyVal('qDelivery'),note:qNote.value.trim()};
+ if(!v.sell)return alert('Isi harga jual per unit terlebih dahulu.');
+ if(!v.p||!v.l||!v.t)return alert('Isi ukuran panjang, lebar, dan tinggi.');
+ const material=bomCost(v.model), laborN=moneyVal('labor'), packingN=moneyVal('packing'), shipN=moneyVal('shipping'), otherN=moneyVal('otherCost'), feeN=moneyVal('fee');
+ const hpp=material+laborN+packingN+shipN+otherN,subtotal=v.sell*v.qty+v.delivery,dpValue=subtotal*v.dp/100,profit=(v.sell-hpp-v.sell*feeN/100)*v.qty+v.delivery;
+ lastQuote={...v,material,hpp,subtotal,dpValue,remaining:subtotal-dpValue,profit,created:new Date().toISOString()};
+ quoteResult.innerHTML='<div class="quote-sheet"><h3>PENAWARAN LEMARI ALUMINIUM</h3><b>'+esc(v.name)+'</b><hr>Model: '+esc(v.model)+'<br>Ukuran: '+v.p+' × '+v.l+' × '+v.t+' cm<br>Jumlah: '+v.qty+' unit<br>Spesifikasi: '+esc(v.note||'-')+'<hr>Harga: '+rupiah(v.sell)+' × '+v.qty+'<br>Biaya kirim: '+rupiah(v.delivery)+'<h3>Total penawaran: '+rupiah(subtotal)+'</h3>DP '+v.dp+'%: <b>'+rupiah(dpValue)+'</b><br>Sisa pembayaran: '+rupiah(subtotal-dpValue)+'<hr><small>Estimasi biaya bahan per unit: '+rupiah(material)+' • Estimasi keuntungan pesanan: '+rupiah(profit)+'</small></div>';
+ return lastQuote;
+}
+function quoteText(){
+ const v=lastQuote||makeQuote();if(!v)return '';
+ return 'PENAWARAN LEMARI ALUMINIUM\nPelanggan: '+v.name+'\nModel: '+v.model+'\nUkuran: '+v.p+' x '+v.l+' x '+v.t+' cm\nJumlah: '+v.qty+' unit\nSpesifikasi: '+(v.note||'-')+'\nHarga per unit: '+rupiah(v.sell)+'\nOngkir: '+rupiah(v.delivery)+'\nTOTAL: '+rupiah(v.subtotal)+'\nDP '+v.dp+'%: '+rupiah(v.dpValue)+'\nSisa: '+rupiah(v.remaining)+'\nTerima kasih.';
+}
+function sendQuoteWhatsApp(){const v=lastQuote||makeQuote();if(!v)return;let phone=(v.phone||'').replace(/[^0-9]/g,'');if(phone.startsWith('0'))phone='62'+phone.slice(1);const url='https://wa.me/'+phone+'?text='+encodeURIComponent(quoteText());if(!phone)return alert('Isi nomor WhatsApp pelanggan, lalu tekan Kirim WhatsApp lagi.');window.open(url,'_blank')}
+function printQuote(){const v=lastQuote||makeQuote();if(!v)return;const w=window.open('','_blank');if(!w)return alert('Izinkan pop-up untuk mencetak penawaran.');w.document.write('<html><head><title>Penawaran Lemari Aluminium</title><style>body{font:15px Arial;padding:30px;max-width:700px;margin:auto}h1{color:#126b43}hr{border:0;border-top:1px solid #ccc;margin:18px 0}</style></head><body><h1>PENAWARAN LEMARI ALUMINIUM</h1><p>Pelanggan: '+esc(v.name)+'</p><p>Model: '+esc(v.model)+'</p><p>Ukuran: '+v.p+' × '+v.l+' × '+v.t+' cm</p><p>Jumlah: '+v.qty+' unit</p><p>Spesifikasi: '+esc(v.note||'-')+'</p><hr><p>Harga per unit: '+rupiah(v.sell)+'</p><p>Ongkir: '+rupiah(v.delivery)+'</p><h2>Total: '+rupiah(v.subtotal)+'</h2><p>DP '+v.dp+'%: '+rupiah(v.dpValue)+'</p><p>Sisa pembayaran: '+rupiah(v.remaining)+'</p><hr><p>Terima kasih atas kepercayaan Anda.</p><script>window.onload=()=>window.print()<\\/script></body></html>');w.document.close()}
+function saveQuoteOrder(){const v=lastQuote||makeQuote();if(!v)return;db.orders.unshift({id:Date.now(),...v,status:'Menunggu DP',paid:0});save();alert('Penawaran disimpan sebagai pesanan. Buka menu Pesanan untuk memperbarui status.')}
+function updateOrderStatus(id,status){const o=db.orders.find(x=>x.id===id);if(o){o.status=status;save()}}
+function updateOrderPaid(id,val){const o=db.orders.find(x=>x.id===id);if(o){o.paid=Math.max(0,Number(val)||0);save()}}
+function renderOrders(){const el=document.getElementById('ordersList');if(!el)return;el.innerHTML=db.orders.length?db.orders.map(o=>'<div class="item"><div class="itemtop"><div><b>'+esc(o.name)+'</b><div class="muted">'+esc(o.model)+' • '+o.qty+' unit • '+new Date(o.created).toLocaleDateString('id-ID')+'</div><b>'+rupiah(o.subtotal)+'</b></div><span class="pill">'+esc(o.status)+'</span></div><div class="muted">Ukuran '+o.p+' × '+o.l+' × '+o.t+' cm • DP '+rupiah(o.dpValue)+' • Terbayar '+rupiah(o.paid||0)+'</div><div class="grid" style="margin-top:9px"><div class="field"><label>Status pesanan</label><select class="status-select" onchange="updateOrderStatus('+o.id+',this.value)">'+['Menunggu DP','Menunggu bahan','Dalam produksi','Siap dikirim','Selesai','Dibatalkan'].map(x=>'<option '+(o.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>Uang diterima (Rp)</label><input type="number" min="0" value="'+(o.paid||0)+'" onchange="updateOrderPaid('+o.id+',this.value)"></div></div><div class="order-actions"><button class="danger" onclick="deleteOrder('+o.id+')">Hapus pesanan</button></div></div>').join(''):'<p class="muted">Belum ada pesanan. Buat penawaran lalu simpan sebagai pesanan.</p>'}
+function deleteOrder(id){if(confirm('Hapus pesanan ini?')){db.orders=db.orders.filter(o=>o.id!==id);save()}}
+function buildCutRows(){const n=Math.max(1,Math.min(15,moneyVal('cutKinds')||1));cutRows.innerHTML=Array.from({length:n},(_,i)=>'<div class="cut-row"><div class="field"><label>Panjang potongan '+(i+1)+' (cm)</label><input type="number" min="0" step="0.1" id="cutLen'+i+'" placeholder="Panjang"></div><div class="field"><label>Jumlah potongan</label><input type="number" min="0" step="1" id="cutQty'+i+'" value="1"></div></div>').join('')}
+function calculateCuts(){const bar=moneyVal('cutBar'),waste=moneyVal('cutWaste'),price=moneyVal('cutPrice');if(!bar)return alert('Isi panjang batang.');let total=0,lines=[];const n=Math.max(1,Math.min(15,moneyVal('cutKinds')||1));for(let i=0;i<n;i++){const len=Number(document.getElementById('cutLen'+i)?.value)||0,qty=Number(document.getElementById('cutQty'+i)?.value)||0;if(len>0&&qty>0){total+=len*qty;lines.push(qty+' potong × '+len+' cm')}}if(!total)return alert('Masukkan panjang dan jumlah potongan.');const need=total*(1+waste/100),bars=Math.ceil(need/bar);cutResult.innerHTML='<b>'+esc(cutName.value||'Bahan')+'</b><br>'+lines.join('<br>')+'<hr>Total panjang bersih: '+need.toFixed(1)+' cm (termasuk waste '+waste+'%)<br>Panjang 1 batang: '+bar+' cm<h3>Perkiraan kebutuhan: '+bars+' batang</h3>Estimasi biaya: <b>'+rupiah(bars*price)+'</b><br>Sisa kapasitas teoritis: '+(bars*bar-need).toFixed(1)+' cm'}
+function renderReports(){const el=document.getElementById('reportStats');if(!el)return;const revenue=db.orders.filter(o=>o.status!=='Dibatalkan').reduce((s,o)=>s+o.subtotal,0),paid=db.orders.reduce((s,o)=>s+(o.paid||0),0),materials=db.history.reduce((s,h)=>s+(h.total||0),0),profit=db.orders.filter(o=>o.status!=='Dibatalkan').reduce((s,o)=>s+(o.profit||0),0);el.innerHTML=[['Total nilai pesanan',rupiah(revenue)],['Uang diterima',rupiah(paid)],['Sisa tagihan',rupiah(Math.max(0,revenue-paid))],['Biaya bahan produksi tercatat',rupiah(materials)],['Estimasi untung pesanan',rupiah(profit)],['Jumlah pesanan',db.orders.length+' pesanan']].map(x=>'<div class="stat"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');reportDetails.innerHTML='<h3>Ringkasan produksi</h3><p>'+db.history.length+' catatan produksi • '+db.history.reduce((s,h)=>s+h.q,0)+' unit diproduksi.</p><h3>Nilai stok bahan saat ini</h3><p>'+rupiah(db.materials.reduce((s,m)=>s+m.stock*m.price,0))+'</p>';stockMoves.innerHTML=db.stockMoves.length?db.stockMoves.slice(0,30).map(x=>'<div class="item">'+esc(x.date)+' • '+esc(x.name)+' • '+(x.change>0?'+':'')+x.change+' '+esc(x.unit)+'</div>').join(''):'<p class="muted">Belum ada catatan stok masuk/koreksi setelah update ini.</p>'}
+function exportReport(){const rows=[['Nama pelanggan','Model','Jumlah','Total penawaran','Terbayar','Sisa','Status'],...db.orders.map(o=>[o.name,o.model,o.qty,o.subtotal,o.paid||0,Math.max(0,o.subtotal-(o.paid||0)),o.status])];const csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='laporan-pesanan-lemari.csv';a.click();URL.revokeObjectURL(a.href)}
+const _oldAdjustStock=adjustStock;
+adjustStock=function(id,sign){const m=db.materials.find(x=>x.id===id);if(!m)return;const n=prompt(sign===1?'Jumlah stok masuk:':'Jumlah koreksi stok (akan dikurangi):','1');if(n===null)return;const qty=Number(n);if(!(qty>0))return alert('Masukkan jumlah lebih dari nol.');if(sign<0&&qty>m.stock)return alert('Stok tidak cukup.');m.stock+=sign*qty;db.stockMoves.unshift({date:new Date().toLocaleString('id-ID'),name:m.name,change:sign*qty,unit:m.unit});save()};
+function renderAll(){renderMaterials();renderBom();renderHistory();renderProductionPreview();renderUploadedCatalog();renderOrders();renderReports();if(document.getElementById('priceModel')){costBom.innerHTML=bomFor(priceModel.value).map(b=>esc(b.material.name)+': '+b.qty+' '+esc(b.unit)+' × '+rupiah(b.material.price)+' = '+rupiah(b.qty*b.material.price)).join('<br>')||'Belum ada resep bahan untuk model ini.'}}
+buildCutRows();
+
 renderAll();
 renderUploadedCatalog();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
