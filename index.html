@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#126b43">
+<meta name="description" content="Kalkulator ukuran, bahan, stok, HPP dan keuntungan usaha lemari aluminium">
+<link rel="manifest" href="manifest.json">
+<title>Manajemen Lemari Aluminium</title>
+<style>
+:root{--green:#126b43;--green2:#198754;--bg:#f3f6f4;--ink:#17221c;--muted:#65736b;--line:#dce5df;--white:#fff;--red:#c0392b;--gold:#f2b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0b4e32,#198754);color:white;padding:22px 16px 18px}
+header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#d8f2e4;font-size:13px}
+nav{display:flex;overflow:auto;gap:7px;padding:10px;background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:0;background:#edf3ef;color:#24543b;border-radius:20px;padding:9px 13px;font-weight:650}
+nav button.active{background:var(--green);color:#fff}
+main{max-width:900px;margin:auto;padding:14px}
+section{display:none}section.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:0 0 13px;box-shadow:0 2px 8px #102a1810}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:14px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--muted);font-weight:650}
+input,select{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:9px;background:white;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid #a6d6b8;border-color:var(--green)}
+button.primary,.btn{border:0;background:var(--green);color:#fff;padding:11px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+button.secondary{border:1px solid var(--line);background:#f7faf8;color:#244b36;padding:9px 12px;border-radius:9px;font-weight:650}
+button.danger{border:0;background:#fff0ee;color:var(--red);padding:8px 10px;border-radius:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.note{background:#f0f8f2;border-left:4px solid var(--green2);padding:10px;border-radius:8px;color:#315b42;font-size:13px}
+.warn{background:#fff7e7;border-left:4px solid var(--gold);padding:10px;border-radius:8px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#f4f8f5;border-radius:11px;padding:11px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:11px}
+.tablewrap{overflow:auto}
+.item{border:1px solid var(--line);border-radius:11px;padding:11px;margin-top:9px}
+.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pill{display:inline-block;border-radius:30px;background:#e9f5ed;color:#17633e;padding:3px 8px;font-size:11px;font-weight:700}
+.muted{color:var(--muted);font-size:12px}.money{font-variant-numeric:tabular-nums}
+.result{background:#eff8f1;border-radius:11px;padding:13px;margin-top:12px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}main{padding:10px}.card{padding:12px}header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>LEMARI ALUMINIUM</h1><p>Kalkulator ukuran • bahan • stok • HPP • keuntungan</p></header>
+<nav id="tabs">
+<button class="active" data-tab="customer">Ukuran Customer</button>
+<button data-tab="materials">Bahan & Stok</button>
+<button data-tab="bom">Kebutuhan Bahan</button>
+<button data-tab="production">Produksi</button>
+<button data-tab="profit">Harga & Untung</button>
+</nav>
+<main>
+<section id="customer" class="active">
+<div class="card">
+<h2>Ukuran lemari untuk customer</h2>
+<div class="grid">
+<div class="field full"><label>Nama customer / proyek</label><input id="custName" placeholder="Contoh: Bu Siti"></div>
+<div class="field"><label>Model lemari</label><select id="custModel"><option>2 Pintu</option><option>3 Pintu</option><option>Sliding</option><option>Lemari dapur</option><option>Custom</option></select></div>
+<div class="field"><label>Satuan ukuran</label><select id="custUnit"><option>cm</option><option>mm</option><option>meter</option></select></div>
+<div class="field"><label>Panjang (P)</label><input id="custP" type="number" min="0" step="0.1" placeholder="Contoh 100"></div>
+<div class="field"><label>Lebar (L)</label><input id="custL" type="number" min="0" step="0.1" placeholder="Contoh 50"></div>
+<div class="field"><label>Tinggi (T)</label><input id="custT" type="number" min="0" step="0.1" placeholder="Contoh 180"></div>
+<div class="field"><label>Jumlah unit</label><input id="custQty" type="number" min="1" value="1"></div>
+<div class="field full"><label>Catatan / warna / spesifikasi</label><input id="custNote" placeholder="Contoh: silver, 2 ambalan, pintu kaca"></div>
+</div>
+<div class="result" id="customerResult">Ukuran customer akan tampil di sini.</div>
+<div class="actions"><button class="primary" onclick="showCustomer()">Tampilkan ukuran</button><button class="secondary" onclick="printCustomer()">Cetak / Simpan PDF</button></div>
+</div>
+<div class="note">Format ukuran yang ditampilkan: P × L × T. Pastikan satuan ukuran disepakati dengan customer sebelum produksi.</div>
+</section>
+
+<section id="materials">
+<div class="card">
+<h2>Tambah bahan dan stok</h2>
+<div class="grid">
+<div class="field full"><label>Nama bahan</label><input id="mName" placeholder="Contoh: Hollow aluminium _frame"></div>
+<div class="field"><label>Jenis bahan</label><select id="mType" onchange="toggleMaterialFields()"><option value="sheet">Lembaran / panel</option><option value="round">Bulat / pipa</option><option value="profile">Profil / batang</option><option value="other">Lainnya</option></select></div>
+<div class="field"><label>Ketebalan (mm)</label><input id="mThick" type="number" step="0.1" placeholder="Contoh 0.8"></div>
+<div id="sheetFields" class="field"><label>Panjang lembar (cm)</label><input id="mLen" type="number" step="0.1" placeholder="Contoh 240"></div>
+<div id="sheetFields2" class="field"><label>Lebar lembar (cm)</label><input id="mWid" type="number" step="0.1" placeholder="Contoh 120"></div>
+<div id="roundFields" class="field" style="display:none"><label>Diameter luar (mm)</label><input id="mDia" type="number" step="0.1" placeholder="Contoh 25"></div>
+<div class="field"><label>Stok awal</label><input id="mStock" type="number" step="0.01" placeholder="Contoh 20"></div>
+<div class="field"><label>Satuan stok</label><select id="mUnit"><option>batang</option><option>lembar</option><option>meter</option><option>pcs</option><option>kg</option></select></div>
+<div class="field"><label>Harga per satuan (Rp)</label><input id="mPrice" type="number" min="0" placeholder="Contoh 45000"></div>
+<div class="field full"><label>Catatan / ukuran tambahan</label><input id="mNote" placeholder="Contoh: panjang batang 6 meter, warna silver"></div>
+</div>
+<div class="actions"><button class="primary" onclick="addMaterial()">Simpan bahan</button></div>
+</div>
+<div class="card"><h2>Daftar stok bahan</h2><div id="materialList"></div></div>
+</section>
+
+<section id="bom">
+<div class="card">
+<h2>Atur kebutuhan bahan per lemari</h2>
+<p class="muted">Masukkan jumlah bahan yang habis untuk membuat satu unit lemari. Stok baru dipotong saat produksi dicatat.</p>
+<div class="grid">
+<div class="field full"><label>Pilih model produk</label><select id="bomModel"><option>2 Pintu</option><option>3 Pintu</option><option>Sliding</option><option>Lemari dapur</option><option>Custom</option></select></div>
+<div class="field full"><label>Pilih bahan</label><select id="bomMaterial"></select></div>
+<div class="field"><label>Kebutuhan per unit</label><input id="bomQty" type="number" min="0" step="0.01" placeholder="Contoh 2.5"></div>
+<div class="field"><label>Satuan pemakaian</label><select id="bomUnit"><option>batang</option><option>lembar</option><option>meter</option><option>pcs</option><option>kg</option></select></div>
+</div>
+<div class="actions"><button class="primary" onclick="addBom()">Simpan kebutuhan bahan</button></div>
+</div>
+<div class="card"><h2>Rincian bahan per model</h2><div id="bomList"></div></div>
+</section>
+
+<section id="production">
+<div class="card">
+<h2>Catat produksi / pemakaian bahan</h2>
+<div class="grid">
+<div class="field"><label>Model lemari</label><select id="prodModel"><option>2 Pintu</option><option>3 Pintu</option><option>Sliding</option><option>Lemari dapur</option><option>Custom</option></select></div>
+<div class="field"><label>Jumlah diproduksi</label><input id="prodQty" type="number" min="1" value="1"></div>
+</div>
+<div class="result" id="prodPreview">Pilih model untuk melihat kebutuhan bahan.</div>
+<div class="actions"><button class="primary" onclick="recordProduction()">Catat produksi & kurangi stok</button></div>
+<div class="warn" style="margin-top:12px">Periksa jumlah kebutuhan bahan dan stok sebelum menekan tombol produksi. Stok akan langsung dikurangi.</div>
+</div>
+<div class="card"><h2>Riwayat pemakaian bahan</h2><div id="productionHistory"></div></div>
+</section>
+
+<section id="profit">
+<div class="card">
+<h2>Hitung HPP dan keuntungan</h2>
+<div class="grid">
+<div class="field"><label>Model lemari</label><select id="priceModel"><option>2 Pintu</option><option>3 Pintu</option><option>Sliding</option><option>Lemari dapur</option><option>Custom</option></select></div>
+<div class="field"><label>Jumlah pesanan</label><input id="priceQty" type="number" min="1" value="1"></div>
+<div class="field"><label>Harga jual per unit (Rp)</label><input id="sellPrice" type="number" placeholder="Contoh 1350000"></div>
+<div class="field"><label>Upah kerja per unit (Rp)</label><input id="labor" type="number" value="0"></div>
+<div class="field"><label>Biaya packing per unit (Rp)</label><input id="packing" type="number" value="0"></div>
+<div class="field"><label>Ongkir subsidi per unit (Rp)</label><input id="shipping" type="number" value="0"></div>
+<div class="field"><label>Biaya lain per unit (Rp)</label><input id="otherCost" type="number" value="0"></div>
+<div class="field"><label>Biaya marketplace (%)</label><input id="fee" type="number" value="0" step="0.1"></div>
+</div>
+<div class="actions"><button class="primary" onclick="calculateProfit()">Hitung keuntungan</button></div>
+<div class="result" id="profitResult">HPP bahan dihitung dari kebutuhan bahan per model × harga bahan yang tersimpan.</div>
+</div>
+<div class="card">
+<h2>Ringkasan pemakaian bahan per unit</h2>
+<div id="costBom"></div>
+</div>
+</section>
+
+<div class="card">
+<h2>Cadangan dan pemulihan data</h2>
+<p class="muted">Data tersimpan di browser HP ini. Buat cadangan secara berkala.</p>
+<div class="actions"><button class="secondary" onclick="backupData()">Unduh backup data</button><label class="secondary" style="display:inline-flex;align-items:center;cursor:pointer">Pulihkan backup<input type="file" accept="application/json" onchange="restoreData(event)" hidden></label></div>
+</div>
+</main>
+<footer>Manajemen Usaha Lemari Aluminium • Data tersimpan lokal di perangkat</footer>
+<script>
+const KEY='lemariAluminiumManagerV2';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"materials":[],"bom":[],"history":[]}');
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function rupiah(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');renderAll()}));
+function toggleMaterialFields(){let t=document.getElementById('mType').value;document.getElementById('sheetFields').style.display=t==='sheet'?'flex':'none';document.getElementById('sheetFields2').style.display=t==='sheet'?'flex':'none';document.getElementById('roundFields').style.display=t==='round'?'flex':'none'}
+function addMaterial(){
+ let name=mName.value.trim(),type=mType.value,stock=+mStock.value,price=+mPrice.value;
+ if(!name||!(stock>=0)||!(price>=0)){alert('Isi nama bahan, stok awal, dan harga dengan benar.');return}
+ db.materials.push({id:Date.now(),name,type,thick:+mThick.value||0,len:+mLen.value||0,wid:+mWid.value||0,dia:+mDia.value||0,stock,unit:mUnit.value,price,note:mNote.value});
+ ['mName','mThick','mLen','mWid','mDia','mStock','mPrice','mNote'].forEach(id=>document.getElementById(id).value='');save();
+}
+function materialSize(m){let a=[];if(m.type==='sheet'&&(m.len||m.wid))a.push(`${m.len} × ${m.wid} cm`);if(m.type==='round'&&m.dia)a.push(`Ø ${m.dia} mm`);if(m.thick)a.push(`tebal ${m.thick} mm`);return a.join(' • ')||'Ukuran belum diisi'}
+function renderMaterials(){
+ materialList.innerHTML=db.materials.length?db.materials.map(m=>`<div class="item"><div class="itemtop"><div><b>${esc(m.name)}</b><div class="muted">${esc(materialSize(m))} • ${esc(m.note||'')}</div><div style="margin-top:6px"><span class="pill">${m.stock} ${esc(m.unit)}</span> <span class="muted">${rupiah(m.price)}/${esc(m.unit)}</span></div></div><button class="danger" onclick="deleteMaterial(${m.id})">Hapus</button></div><div class="actions"><button class="secondary" onclick="adjustStock(${m.id},1)">+ Stok masuk</button><button class="secondary" onclick="adjustStock(${m.id},-1)">− Koreksi stok</button></div></div>`).join(''):'<p class="muted">Belum ada bahan. Tambahkan bahan pertama di atas.</p>';
+ bomMaterial.innerHTML=db.materials.map(m=>`<option value="${m.id}">${esc(m.name)} — ${esc(materialSize(m))}</option>`).join('')||'<option value="">Tambahkan bahan terlebih dahulu</option>';
+}
+function deleteMaterial(id){if(confirm('Hapus bahan ini?')){db.materials=db.materials.filter(m=>m.id!==id);db.bom=db.bom.filter(b=>b.materialId!==id);save()}}
+function adjustStock(id,sign){let m=db.materials.find(x=>x.id===id);let n=prompt(sign===1?'Jumlah stok masuk:':'Jumlah koreksi stok (akan dikurangi):','1');if(n===null)return;n=+n;if(!(n>0))return alert('Masukkan jumlah lebih dari nol.');if(sign<0&&n>m.stock)return alert('Stok tidak cukup.');m.stock+=sign*n;save()}
+function addBom(){let materialId=+bomMaterial.value,qty=+bomQty.value;if(!materialId||!(qty>0))return alert('Pilih bahan dan isi kebutuhan per unit.');let model=bomModel.value;let old=db.bom.find(b=>b.model===model&&b.materialId===materialId);if(old){old.qty=qty;old.unit=bomUnit.value}else db.bom.push({id:Date.now(),model,materialId,qty,unit:bomUnit.value});bomQty.value='';save()}
+function bomFor(model){return db.bom.filter(b=>b.model===model).map(b=>({...b,material:db.materials.find(m=>m.id===b.materialId)})).filter(b=>b.material)}
+function bomCost(model){return bomFor(model).reduce((s,b)=>s+b.qty*b.material.price,0)}
+function renderBom(){bomList.innerHTML=db.bom.length?['2 Pintu','3 Pintu','Sliding','Lemari dapur','Custom'].map(model=>{let arr=bomFor(model);if(!arr.length)return '';return `<h3>${esc(model)}</h3>${arr.map(b=>`<div class="item"><div class="itemtop"><div><b>${esc(b.material.name)}</b><div class="muted">${b.qty} ${esc(b.unit)} per unit • stok tersedia ${b.material.stock} ${esc(b.material.unit)}</div><b>${rupiah(b.qty*b.material.price)} / unit</b></div><button class="danger" onclick="removeBom(${b.id})">Hapus</button></div></div>`).join('')}<p><b>Total biaya bahan: ${rupiah(bomCost(model))} / unit</b></p>`}).join(''):'<p class="muted">Belum ada daftar kebutuhan bahan.</p>'}
+function removeBom(id){db.bom=db.bom.filter(b=>b.id!==id);save()}
+function showCustomer(){let name=custName.value||'Customer',model=custModel.value,u=custUnit.value,p=custP.value,l=custL.value,t=custT.value,q=custQty.value||1;if(!p||!l||!t)return alert('Isi panjang, lebar, dan tinggi.');customerResult.innerHTML=`<b>Spesifikasi pesanan</b><br>Customer: ${esc(name)}<br>Model: ${esc(model)}<br><strong style="font-size:20px">${p} × ${l} × ${t} ${esc(u)}</strong><br>Jumlah: ${q} unit<br>Catatan: ${esc(custNote.value||'-')}`}
+function printCustomer(){showCustomer();window.print()}
+function renderProductionPreview(){let model=prodModel.value,q=+prodQty.value||1,arr=bomFor(model);prodPreview.innerHTML=arr.length?`<b>${esc(model)} × ${q} unit</b><br>`+arr.map(b=>`${esc(b.material.name)}: ${b.qty*q} ${esc(b.unit)} (stok ${b.material.stock} ${esc(b.material.unit)})`).join('<br>'):`Belum ada kebutuhan bahan untuk model ${esc(model)}.`}
+prodModel.addEventListener('change',renderProductionPreview);prodQty.addEventListener('input',renderProductionPreview);
+function recordProduction(){let model=prodModel.value,q=+prodQty.value||0,arr=bomFor(model);if(!(q>0)||!arr.length)return alert('Isi jumlah produksi dan atur kebutuhan bahan terlebih dahulu.');let missing=arr.filter(b=>b.unit!==b.material.unit);if(missing.length)return alert('Satuan kebutuhan dan satuan stok harus sama untuk pemotongan otomatis: '+missing.map(x=>x.material.name).join(', '));let short=arr.filter(b=>b.material.stock<b.qty*q);if(short.length)return alert('Stok tidak cukup: '+short.map(b=>b.material.name).join(', '));let details=[];arr.forEach(b=>{let used=b.qty*q;b.material.stock-=used;details.push({name:b.material.name,qty:used,unit:b.unit,cost:used*b.material.price})});db.history.unshift({date:new Date().toLocaleString('id-ID'),model,q,details,total:details.reduce((s,x)=>s+x.cost,0)});save();alert('Produksi dicatat. Stok bahan sudah dikurangi.')}
+function renderHistory(){productionHistory.innerHTML=db.history.length?db.history.map(h=>`<div class="item"><b>${esc(h.model)} × ${h.q} unit</b><div class="muted">${esc(h.date)}</div>${h.details.map(d=>`<div>${esc(d.name)}: ${d.qty} ${esc(d.unit)} • ${rupiah(d.cost)}</div>`).join('')}<hr><b>Total biaya bahan: ${rupiah(h.total)}</b></div>`).join(''):'<p class="muted">Belum ada riwayat produksi.</p>'}
+function calculateProfit(){let model=priceModel.value,q=+priceQty.value||1,sell=+sellPrice.value||0,labor=+document.getElementById('labor').value||0,packingN=+packing.value||0,ship=+shipping.value||0,other=+otherCost.value||0,feePct=+fee.value||0,material=bomCost(model),hpp=material+labor+packingN+ship+other,feeCost=sell*feePct/100,profit=sell-hpp-feeCost;profitResult.innerHTML=`<div class="stats"><div class="stat"><small>Biaya bahan / unit</small><strong>${rupiah(material)}</strong></div><div class="stat"><small>Total HPP / unit</small><strong>${rupiah(hpp)}</strong></div><div class="stat"><small>Biaya marketplace / unit</small><strong>${rupiah(feeCost)}</strong></div><div class="stat"><small>Untung bersih estimasi / unit</small><strong style="color:${profit<0?'#c0392b':'#126b43'}">${rupiah(profit)}</strong></div></div><hr><b>Estimasi untung ${q} unit: ${rupiah(profit*q)}</b><div class="muted">HPP total pesanan: ${rupiah(hpp*q)} • Omzet: ${rupiah(sell*q)}</div>`;costBom.innerHTML=bomFor(model).map(b=>`<div>${esc(b.material.name)}: ${b.qty} ${esc(b.unit)} × ${rupiah(b.material.price)} = <b>${rupiah(b.qty*b.material.price)}</b></div>`).join('')||'Belum ada resep bahan untuk model ini.'}
+function renderAll(){renderMaterials();renderBom();renderHistory();renderProductionPreview();if(document.getElementById('priceModel')){costBom.innerHTML=bomFor(priceModel.value).map(b=>`${esc(b.material.name)}: ${b.qty} ${esc(b.unit)} × ${rupiah(b.material.price)} = ${rupiah(b.qty*b.material.price)}`).join('<br>')||'Belum ada resep bahan untuk model ini.'}}
+priceModel.addEventListener('change',()=>{costBom.innerHTML=bomFor(priceModel.value).map(b=>`${esc(b.material.name)}: ${b.qty} ${esc(b.unit)} × ${rupiah(b.material.price)}`).join('<br>')||'Belum ada resep bahan untuk model ini.'});
+function backupData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-lemari-aluminium.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.materials||!x.bom||!x.history)throw 0;db=x;save();alert('Backup berhasil dipulihkan.')}catch(_){alert('File backup tidak valid.')}};r.readAsText(f)}
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
