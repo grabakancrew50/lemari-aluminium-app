@@ -318,38 +318,7 @@ function selectBusiness(key){if(!BUSINESS_TYPES[key])return;currentBusiness=key;
 function showTab(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===id));renderAll();}
 function goHome(){document.getElementById('tabs').style.display='none';document.getElementById('appTitle').textContent='SISTEM USAHA PRODUKSI';document.getElementById('appSubtitle').textContent='Pilih jenis produk yang ingin dibuat';showTab('home');}
 
-const BUSINESS_TYPES={
- aluminium:{label:'Aluminium / Lemari',models:['2 Pintu','3 Pintu','Sliding','Lemari dapur','Etalase kaca','Custom']},
- pagar:{label:'Pagar',models:['Pagar minimalis','Pagar hollow','Pagar laser cutting','Pagar kombinasi kayu','Pagar custom']},
- kanopi:{label:'Kanopi',models:['Kanopi spandek','Kanopi alderon','Kanopi polycarbonate','Kanopi kaca','Kanopi membrane','Kanopi custom']},
- harmonika:{label:'Pintu Harmonika',models:['Harmonika manual','Harmonika heavy duty','Harmonika rolling','Harmonika custom']},
- neonbox:{label:'Neon Box',models:['Neon box single side','Neon box double side','Neon box indoor','Neon box outdoor','Neon box custom']},
- rombong:{label:'Rombong / Stand Box',models:['Rombong jualan','Stand booth','Gerobak portable','Stand promosi','Rombong custom']},
- soundbox:{label:'Box Sound',models:['Box subwoofer','Box speaker 12 inch','Box speaker 15 inch','Box line array','Box monitor','Box sound custom']}
-};
-let currentBusiness=db.activeBusiness||'aluminium';
-function allModels(){return Object.values(BUSINESS_TYPES).flatMap(x=>x.models).concat(['2 Pintu','3 Pintu','Sliding','Lemari dapur','Custom']).filter((x,i,a)=>a.indexOf(x)===i)}
-function refreshModelOptions(){
- const models=BUSINESS_TYPES[currentBusiness].models;
- ['custModel','bomModel','prodModel','priceModel','qModel'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=models.map(m=>'<option>'+esc(m)+'</option>').join('');if(models.includes(old))el.value=old;});
-}
-function selectBusiness(key){
- if(!BUSINESS_TYPES[key])return;
- currentBusiness=key;db.activeBusiness=key;localStorage.setItem(KEY,JSON.stringify(db));
- refreshModelOptions();
- document.getElementById('appTitle').textContent=BUSINESS_TYPES[key].label.toUpperCase();
- document.getElementById('appSubtitle').textContent='Kalkulator ukuran • bahan • stok • HPP • keuntungan • pesanan';
- document.getElementById('customerHeading').textContent='Ukuran / Spesifikasi '+BUSINESS_TYPES[key].label;
- document.getElementById('quoteHeading').textContent='Penawaran harga • '+BUSINESS_TYPES[key].label;
- document.getElementById('tabs').style.display='flex';
- showTab('customer');
-}
-function showTab(id){
- document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
- document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===id));
- renderAll();
-}
-function goHome(){document.getElementById('tabs').style.display='none';document.getElementById('appTitle').textContent='SISTEM USAHA PRODUKSI';document.getElementById('appSubtitle').textContent='Pilih jenis produk yang ingin dibuat';showTab('home')}
+
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='home'){goHome();return;}showTab(b.dataset.tab)}));
 function toggleMaterialFields(){let t=document.getElementById('mType').value;document.getElementById('sheetFields').style.display=t==='sheet'?'flex':'none';document.getElementById('sheetFields2').style.display=t==='sheet'?'flex':'none';document.getElementById('roundFields').style.display=t==='round'?'flex':'none'}
 function addMaterial(){
