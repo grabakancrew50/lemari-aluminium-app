@@ -50,13 +50,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 .model-info{padding:11px}.model-info h3{margin:0 0 5px}.model-info p{margin:0 0 10px;color:var(--muted);font-size:12px;min-height:32px}
 .model-info button{width:100%}
 @media(max-width:390px){.catalog-grid{grid-template-columns:1fr}}
-.uploaded-photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.cut-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0;padding:10px;border:1px solid var(--line);border-radius:10px}.quote-sheet{background:#fff;padding:14px;border:1px dashed #9aafa1;border-radius:10px}.status-select{max-width:190px;padding:8px}.metric{font-size:20px;font-weight:750}.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.uploaded-photo img{width:100%;height:175px;object-fit:cover;display:block;background:#edf3ef}.uploaded-photo .model-info{padding:10px}</style>
+.uploaded-photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.cut-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0;padding:10px;border:1px solid var(--line);border-radius:10px}.quote-sheet{background:#fff;padding:14px;border:1px dashed #9aafa1;border-radius:10px}.status-select{max-width:190px;padding:8px}.metric{font-size:20px;font-weight:750}.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.uploaded-photo img{width:100%;height:175px;object-fit:cover;display:block;background:#edf3ef}.uploaded-photo .model-info{padding:10px}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-tile{min-height:130px;text-align:left;border:1px solid var(--line);border-radius:15px;background:#fff;padding:14px;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:6px;box-shadow:0 2px 8px #102a1810}.home-tile:active{transform:scale(.98)}.home-tile b{font-size:15px}.home-tile small{font-size:12px;color:var(--muted);font-weight:400}.home-icon{width:38px;height:38px;border-radius:11px;background:#e8f4ec;color:var(--green);display:grid;place-items:center;font-size:24px;font-weight:800}.home-hero{background:linear-gradient(135deg,#eaf6ee,#fff)}.workspace-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.back-home{border:1px solid #cbd8cf;background:#fff;border-radius:9px;padding:8px 10px;color:#24543b;font-weight:700}@media(max-width:380px){.home-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<header><h1>LEMARI ALUMINIUM</h1><p>Kalkulator ukuran • bahan • stok • HPP • keuntungan</p></header>
-<nav id="tabs">
+<header><h1 id="appTitle">SISTEM USAHA PRODUKSI</h1><p id="appSubtitle">Pilih jenis produk: aluminium, pagar, kanopi, neon box, rombong, dan box sound</p></header>
+<nav id="tabs" style="display:none">
+<button data-tab="home">Beranda</button>
 <button data-tab="catalog">Katalog Model</button>
-<button class="active" data-tab="customer">Ukuran Customer</button>
+<button class="active" data-tab="customer">Ukuran / Proyek</button>
 <button data-tab="materials">Bahan & Stok</button>
 <button data-tab="bom">Kebutuhan Bahan</button>
 <button data-tab="production">Produksi</button>
@@ -67,6 +70,19 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <button data-tab="reports">Laporan</button>
 </nav>
 <main>
+<section id="home" class="active">
+<div class="card home-hero"><span class="pill">SISTEM USAHA PRODUKSI</span><h2 style="font-size:24px;margin-top:10px">Mau membuat produk apa hari ini?</h2><p class="muted">Pilih jenis pekerjaan. Aplikasi akan menyesuaikan daftar model dan resep bahan untuk produk tersebut.</p></div>
+<div class="home-grid">
+<button class="home-tile" onclick="selectBusiness('aluminium')"><span class="home-icon">▥</span><b>Aluminium / Lemari</b><small>Lemari, kabinet dapur, etalase</small></button>
+<button class="home-tile" onclick="selectBusiness('pagar')"><span class="home-icon">▤</span><b>Pagar</b><small>Minimalis, hollow, laser cutting</small></button>
+<button class="home-tile" onclick="selectBusiness('kanopi')"><span class="home-icon">⌂</span><b>Kanopi</b><small>Spandek, alderon, polycarbonate</small></button>
+<button class="home-tile" onclick="selectBusiness('harmonika')"><span class="home-icon">▥</span><b>Pintu harmonika</b><small>Manual, lipat, rolling</small></button>
+<button class="home-tile" onclick="selectBusiness('neonbox')"><span class="home-icon">✦</span><b>Neon box</b><small>Single / double sided, indoor / outdoor</small></button>
+<button class="home-tile" onclick="selectBusiness('rombong')"><span class="home-icon">▣</span><b>Rombong / Stand box</b><small>Booth, gerobak, meja promosi</small></button>
+<button class="home-tile" onclick="selectBusiness('soundbox')"><span class="home-icon">♫</span><b>Box sound</b><small>Subwoofer, speaker, line array</small></button>
+</div>
+<div class="note">Semua kategori memakai sistem penawaran, stok, kalkulator bahan, produksi, pesanan, laporan, dan pengiriman yang sama. Resep bahan perlu Anda isi sesuai ukuran dan desain produk sendiri.</div>
+</section>
 
 <section id="catalog">
 <div class="card">
@@ -106,9 +122,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 </div>
 <div class="note">Gambar merupakan ilustrasi contoh bentuk, bukan gambar teknik produksi. Ukuran dan detail akhir perlu dikonfirmasi sebelum dibuat.</div>
 </section>
-<section id="customer" class="active">
+<section id="customer">
 <div class="card">
-<h2>Ukuran lemari untuk customer</h2>
+<div class="workspace-title"><h2 id="customerHeading">Ukuran / Spesifikasi Proyek</h2><button class="back-home" onclick="goHome()">← Beranda</button></div>
 <div class="grid">
 <div class="field full"><label>Nama customer / proyek</label><input id="custName" placeholder="Contoh: Bu Siti"></div>
 <div class="field"><label>Model lemari</label><select id="custModel"><option>2 Pintu</option><option>3 Pintu</option><option>Sliding</option><option>Lemari dapur</option><option>Custom</option></select></div>
@@ -127,7 +143,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 
 <section id="materials">
 <div class="card">
-<h2>Tambah bahan dan stok</h2>
+<div class="workspace-title"><h2>Tambah bahan dan stok</h2><button class="back-home" onclick="goHome()">← Beranda</button></div>
 <div class="grid">
 <div class="field full"><label>Nama bahan</label><input id="mName" placeholder="Contoh: Hollow aluminium _frame"></div>
 <div class="field"><label>Jenis bahan</label><select id="mType" onchange="toggleMaterialFields()"><option value="sheet">Lembaran / panel</option><option value="round">Bulat / pipa</option><option value="profile">Profil / batang</option><option value="other">Lainnya</option></select></div>
@@ -147,7 +163,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 
 <section id="bom">
 <div class="card">
-<h2>Atur kebutuhan bahan per lemari</h2>
+<div class="workspace-title"><h2>Atur kebutuhan bahan per produk</h2><button class="back-home" onclick="goHome()">← Beranda</button></div>
 <p class="muted">Masukkan jumlah bahan yang habis untuk membuat satu unit lemari. Stok baru dipotong saat produksi dicatat.</p>
 <div class="grid">
 <div class="field full"><label>Pilih model produk</label><select id="bomModel"><option>2 Pintu</option><option>3 Pintu</option><option>Sliding</option><option>Lemari dapur</option><option>Custom</option></select></div>
@@ -199,7 +215,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 
 <section id="quote">
 <div class="card">
-<h2>Buat penawaran harga pelanggan</h2>
+<div class="workspace-title"><h2 id="quoteHeading">Buat penawaran harga pelanggan</h2><button class="back-home" onclick="goHome()">← Beranda</button></div>
 <div class="grid">
 <div class="field"><label>Nama pelanggan</label><input id="qName" placeholder="Nama pelanggan"></div>
 <div class="field"><label>Nomor WhatsApp (contoh 62812...)</label><input id="qPhone" inputmode="numeric" placeholder="62812xxxxxxxx"></div>
@@ -256,7 +272,40 @@ if(!Array.isArray(db.catalogPhotos)) db.catalogPhotos=[];
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
 function rupiah(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');renderAll()}));
+
+const BUSINESS_TYPES={
+ aluminium:{label:'Aluminium / Lemari',models:['2 Pintu','3 Pintu','Sliding','Lemari dapur','Etalase kaca','Custom']},
+ pagar:{label:'Pagar',models:['Pagar minimalis','Pagar hollow','Pagar laser cutting','Pagar kombinasi kayu','Pagar custom']},
+ kanopi:{label:'Kanopi',models:['Kanopi spandek','Kanopi alderon','Kanopi polycarbonate','Kanopi kaca','Kanopi membrane','Kanopi custom']},
+ harmonika:{label:'Pintu Harmonika',models:['Harmonika manual','Harmonika heavy duty','Harmonika rolling','Harmonika custom']},
+ neonbox:{label:'Neon Box',models:['Neon box single side','Neon box double side','Neon box indoor','Neon box outdoor','Neon box custom']},
+ rombong:{label:'Rombong / Stand Box',models:['Rombong jualan','Stand booth','Gerobak portable','Stand promosi','Rombong custom']},
+ soundbox:{label:'Box Sound',models:['Box subwoofer','Box speaker 12 inch','Box speaker 15 inch','Box line array','Box monitor','Box sound custom']}
+};
+let currentBusiness=db.activeBusiness||'aluminium';
+function allModels(){return Object.values(BUSINESS_TYPES).flatMap(x=>x.models).concat(['2 Pintu','3 Pintu','Sliding','Lemari dapur','Custom']).filter((x,i,a)=>a.indexOf(x)===i)}
+function refreshModelOptions(){
+ const models=BUSINESS_TYPES[currentBusiness].models;
+ ['custModel','bomModel','prodModel','priceModel','qModel'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=models.map(m=>'<option>'+esc(m)+'</option>').join('');if(models.includes(old))el.value=old;});
+}
+function selectBusiness(key){
+ if(!BUSINESS_TYPES[key])return;
+ currentBusiness=key;db.activeBusiness=key;localStorage.setItem(KEY,JSON.stringify(db));
+ refreshModelOptions();
+ document.getElementById('appTitle').textContent=BUSINESS_TYPES[key].label.toUpperCase();
+ document.getElementById('appSubtitle').textContent='Kalkulator ukuran • bahan • stok • HPP • keuntungan • pesanan';
+ document.getElementById('customerHeading').textContent='Ukuran / Spesifikasi '+BUSINESS_TYPES[key].label;
+ document.getElementById('quoteHeading').textContent='Penawaran harga • '+BUSINESS_TYPES[key].label;
+ document.getElementById('tabs').style.display='flex';
+ showTab('customer');
+}
+function showTab(id){
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+ document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===id));
+ renderAll();
+}
+function goHome(){document.getElementById('tabs').style.display='none';document.getElementById('appTitle').textContent='SISTEM USAHA PRODUKSI';document.getElementById('appSubtitle').textContent='Pilih jenis produk yang ingin dibuat';showTab('home')}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='home'){goHome();return;}showTab(b.dataset.tab)}));
 function toggleMaterialFields(){let t=document.getElementById('mType').value;document.getElementById('sheetFields').style.display=t==='sheet'?'flex':'none';document.getElementById('sheetFields2').style.display=t==='sheet'?'flex':'none';document.getElementById('roundFields').style.display=t==='round'?'flex':'none'}
 function addMaterial(){
  let name=mName.value.trim(),type=mType.value,stock=+mStock.value,price=+mPrice.value;
@@ -274,7 +323,7 @@ function adjustStock(id,sign){let m=db.materials.find(x=>x.id===id);let n=prompt
 function addBom(){let materialId=+bomMaterial.value,qty=+bomQty.value;if(!materialId||!(qty>0))return alert('Pilih bahan dan isi kebutuhan per unit.');let model=bomModel.value;let old=db.bom.find(b=>b.model===model&&b.materialId===materialId);if(old){old.qty=qty;old.unit=bomUnit.value}else db.bom.push({id:Date.now(),model,materialId,qty,unit:bomUnit.value});bomQty.value='';save()}
 function bomFor(model){return db.bom.filter(b=>b.model===model).map(b=>({...b,material:db.materials.find(m=>m.id===b.materialId)})).filter(b=>b.material)}
 function bomCost(model){return bomFor(model).reduce((s,b)=>s+b.qty*b.material.price,0)}
-function renderBom(){bomList.innerHTML=db.bom.length?['2 Pintu','3 Pintu','Sliding','Lemari dapur','Custom'].map(model=>{let arr=bomFor(model);if(!arr.length)return '';return `<h3>${esc(model)}</h3>${arr.map(b=>`<div class="item"><div class="itemtop"><div><b>${esc(b.material.name)}</b><div class="muted">${b.qty} ${esc(b.unit)} per unit • stok tersedia ${b.material.stock} ${esc(b.material.unit)}</div><b>${rupiah(b.qty*b.material.price)} / unit</b></div><button class="danger" onclick="removeBom(${b.id})">Hapus</button></div></div>`).join('')}<p><b>Total biaya bahan: ${rupiah(bomCost(model))} / unit</b></p>`}).join(''):'<p class="muted">Belum ada daftar kebutuhan bahan.</p>'}
+function renderBom(){bomList.innerHTML=db.bom.length?allModels().map(model=>{let arr=bomFor(model);if(!arr.length)return '';return `<h3>${esc(model)}</h3>${arr.map(b=>`<div class="item"><div class="itemtop"><div><b>${esc(b.material.name)}</b><div class="muted">${b.qty} ${esc(b.unit)} per unit • stok tersedia ${b.material.stock} ${esc(b.material.unit)}</div><b>${rupiah(b.qty*b.material.price)} / unit</b></div><button class="danger" onclick="removeBom(${b.id})">Hapus</button></div></div>`).join('')}<p><b>Total biaya bahan: ${rupiah(bomCost(model))} / unit</b></p>`}).join(''):'<p class="muted">Belum ada daftar kebutuhan bahan.</p>'}
 function removeBom(id){db.bom=db.bom.filter(b=>b.id!==id);save()}
 
 function saveCatalogPhoto(){
@@ -311,7 +360,7 @@ function renderUploadedCatalog(){
  el.innerHTML=(db.catalogPhotos||[]).map(p=>'<div class="uploaded-photo"><img src="'+p.data+'" alt="Foto '+esc(p.name)+'"><div class="model-info"><h3>'+esc(p.name)+'</h3><button class="secondary" type="button" onclick="deleteCatalogPhoto('+Number(p.id)+')">Hapus foto</button></div></div>').join('')||'<p class="muted">Belum ada foto pribadi. Foto yang kamu upload akan muncul di sini.</p>';
 }
 
-function chooseCatalogModel(model){document.getElementById('custModel').value=model;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='customer'));document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id==='customer'));document.getElementById('custP').focus();}
+function chooseCatalogModel(model){if(!BUSINESS_TYPES[currentBusiness].models.includes(model))return;document.getElementById('custModel').value=model;showTab('customer');document.getElementById('custP').focus();}
 function showCustomer(){let name=custName.value||'Customer',model=custModel.value,u=custUnit.value,p=custP.value,l=custL.value,t=custT.value,q=custQty.value||1;if(!p||!l||!t)return alert('Isi panjang, lebar, dan tinggi.');customerResult.innerHTML=`<b>Spesifikasi pesanan</b><br>Customer: ${esc(name)}<br>Model: ${esc(model)}<br><strong style="font-size:20px">${p} × ${l} × ${t} ${esc(u)}</strong><br>Jumlah: ${q} unit<br>Catatan: ${esc(custNote.value||'-')}`}
 function printCustomer(){showCustomer();window.print()}
 function renderProductionPreview(){let model=prodModel.value,q=+prodQty.value||1,arr=bomFor(model);prodPreview.innerHTML=arr.length?`<b>${esc(model)} × ${q} unit</b><br>`+arr.map(b=>`${esc(b.material.name)}: ${b.qty*q} ${esc(b.unit)} (stok ${b.material.stock} ${esc(b.material.unit)})`).join('<br>'):`Belum ada kebutuhan bahan untuk model ${esc(model)}.`}
@@ -330,21 +379,21 @@ if(!Array.isArray(db.stockMoves)) db.stockMoves=[];
 let lastQuote=null;
 function moneyVal(id){return Math.max(0,Number(document.getElementById(id)?.value)||0)}
 function makeQuote(){
- const v={name:qName.value.trim()||'Pelanggan',phone:qPhone.value.trim(),model:qModel.value,qty:Math.max(1,moneyVal('qQty')),p:moneyVal('qP'),l:moneyVal('qL'),t:moneyVal('qT'),sell:moneyVal('qSell'),dp:Math.min(100,moneyVal('qDp')),delivery:moneyVal('qDelivery'),note:qNote.value.trim()};
+ const v={business:currentBusiness,businessLabel:BUSINESS_TYPES[currentBusiness].label,name:qName.value.trim()||'Pelanggan',phone:qPhone.value.trim(),model:qModel.value,qty:Math.max(1,moneyVal('qQty')),p:moneyVal('qP'),l:moneyVal('qL'),t:moneyVal('qT'),sell:moneyVal('qSell'),dp:Math.min(100,moneyVal('qDp')),delivery:moneyVal('qDelivery'),note:qNote.value.trim()};
  if(!v.sell)return alert('Isi harga jual per unit terlebih dahulu.');
  if(!v.p||!v.l||!v.t)return alert('Isi ukuran panjang, lebar, dan tinggi.');
  const material=bomCost(v.model), laborN=moneyVal('labor'), packingN=moneyVal('packing'), shipN=moneyVal('shipping'), otherN=moneyVal('otherCost'), feeN=moneyVal('fee');
  const hpp=material+laborN+packingN+shipN+otherN,subtotal=v.sell*v.qty+v.delivery,dpValue=subtotal*v.dp/100,profit=(v.sell-hpp-v.sell*feeN/100)*v.qty+v.delivery;
  lastQuote={...v,material,hpp,subtotal,dpValue,remaining:subtotal-dpValue,profit,created:new Date().toISOString()};
- quoteResult.innerHTML='<div class="quote-sheet"><h3>PENAWARAN LEMARI ALUMINIUM</h3><b>'+esc(v.name)+'</b><hr>Model: '+esc(v.model)+'<br>Ukuran: '+v.p+' × '+v.l+' × '+v.t+' cm<br>Jumlah: '+v.qty+' unit<br>Spesifikasi: '+esc(v.note||'-')+'<hr>Harga: '+rupiah(v.sell)+' × '+v.qty+'<br>Biaya kirim: '+rupiah(v.delivery)+'<h3>Total penawaran: '+rupiah(subtotal)+'</h3>DP '+v.dp+'%: <b>'+rupiah(dpValue)+'</b><br>Sisa pembayaran: '+rupiah(subtotal-dpValue)+'<hr><small>Estimasi biaya bahan per unit: '+rupiah(material)+' • Estimasi keuntungan pesanan: '+rupiah(profit)+'</small></div>';
+ quoteResult.innerHTML='<div class="quote-sheet"><h3>PENAWARAN ${BUSINESS_TYPES[currentBusiness].label.toUpperCase()}</h3><b>'+esc(v.name)+'</b><hr>Model: '+esc(v.model)+'<br>Ukuran: '+v.p+' × '+v.l+' × '+v.t+' cm<br>Jumlah: '+v.qty+' unit<br>Spesifikasi: '+esc(v.note||'-')+'<hr>Harga: '+rupiah(v.sell)+' × '+v.qty+'<br>Biaya kirim: '+rupiah(v.delivery)+'<h3>Total penawaran: '+rupiah(subtotal)+'</h3>DP '+v.dp+'%: <b>'+rupiah(dpValue)+'</b><br>Sisa pembayaran: '+rupiah(subtotal-dpValue)+'<hr><small>Estimasi biaya bahan per unit: '+rupiah(material)+' • Estimasi keuntungan pesanan: '+rupiah(profit)+'</small></div>';
  return lastQuote;
 }
 function quoteText(){
  const v=lastQuote||makeQuote();if(!v)return '';
- return 'PENAWARAN LEMARI ALUMINIUM\nPelanggan: '+v.name+'\nModel: '+v.model+'\nUkuran: '+v.p+' x '+v.l+' x '+v.t+' cm\nJumlah: '+v.qty+' unit\nSpesifikasi: '+(v.note||'-')+'\nHarga per unit: '+rupiah(v.sell)+'\nOngkir: '+rupiah(v.delivery)+'\nTOTAL: '+rupiah(v.subtotal)+'\nDP '+v.dp+'%: '+rupiah(v.dpValue)+'\nSisa: '+rupiah(v.remaining)+'\nTerima kasih.';
+ return 'PENAWARAN '+v.businessLabel.toUpperCase()+'\nPelanggan: '+v.name+'\nModel: '+v.model+'\nUkuran: '+v.p+' x '+v.l+' x '+v.t+' cm\nJumlah: '+v.qty+' unit\nSpesifikasi: '+(v.note||'-')+'\nHarga per unit: '+rupiah(v.sell)+'\nOngkir: '+rupiah(v.delivery)+'\nTOTAL: '+rupiah(v.subtotal)+'\nDP '+v.dp+'%: '+rupiah(v.dpValue)+'\nSisa: '+rupiah(v.remaining)+'\nTerima kasih.';
 }
 function sendQuoteWhatsApp(){const v=lastQuote||makeQuote();if(!v)return;let phone=(v.phone||'').replace(/[^0-9]/g,'');if(phone.startsWith('0'))phone='62'+phone.slice(1);const url='https://wa.me/'+phone+'?text='+encodeURIComponent(quoteText());if(!phone)return alert('Isi nomor WhatsApp pelanggan, lalu tekan Kirim WhatsApp lagi.');window.open(url,'_blank')}
-function printQuote(){const v=lastQuote||makeQuote();if(!v)return;const w=window.open('','_blank');if(!w)return alert('Izinkan pop-up untuk mencetak penawaran.');w.document.write('<html><head><title>Penawaran Lemari Aluminium</title><style>body{font:15px Arial;padding:30px;max-width:700px;margin:auto}h1{color:#126b43}hr{border:0;border-top:1px solid #ccc;margin:18px 0}</style></head><body><h1>PENAWARAN LEMARI ALUMINIUM</h1><p>Pelanggan: '+esc(v.name)+'</p><p>Model: '+esc(v.model)+'</p><p>Ukuran: '+v.p+' × '+v.l+' × '+v.t+' cm</p><p>Jumlah: '+v.qty+' unit</p><p>Spesifikasi: '+esc(v.note||'-')+'</p><hr><p>Harga per unit: '+rupiah(v.sell)+'</p><p>Ongkir: '+rupiah(v.delivery)+'</p><h2>Total: '+rupiah(v.subtotal)+'</h2><p>DP '+v.dp+'%: '+rupiah(v.dpValue)+'</p><p>Sisa pembayaran: '+rupiah(v.remaining)+'</p><hr><p>Terima kasih atas kepercayaan Anda.</p><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()}
+function printQuote(){const v=lastQuote||makeQuote();if(!v)return;const w=window.open('','_blank');if(!w)return alert('Izinkan pop-up untuk mencetak penawaran.');w.document.write('<html><head><title>Penawaran Lemari Aluminium</title><style>body{font:15px Arial;padding:30px;max-width:700px;margin:auto}h1{color:#126b43}hr{border:0;border-top:1px solid #ccc;margin:18px 0}</style></head><body><h1>PENAWARAN '+esc(v.businessLabel.toUpperCase())+'</h1><p>Pelanggan: '+esc(v.name)+'</p><p>Model: '+esc(v.model)+'</p><p>Ukuran: '+v.p+' × '+v.l+' × '+v.t+' cm</p><p>Jumlah: '+v.qty+' unit</p><p>Spesifikasi: '+esc(v.note||'-')+'</p><hr><p>Harga per unit: '+rupiah(v.sell)+'</p><p>Ongkir: '+rupiah(v.delivery)+'</p><h2>Total: '+rupiah(v.subtotal)+'</h2><p>DP '+v.dp+'%: '+rupiah(v.dpValue)+'</p><p>Sisa pembayaran: '+rupiah(v.remaining)+'</p><hr><p>Terima kasih atas kepercayaan Anda.</p><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()}
 function saveQuoteOrder(){const v=lastQuote||makeQuote();if(!v)return;db.orders.unshift({id:Date.now(),...v,status:'Menunggu DP',paid:0});save();alert('Penawaran disimpan sebagai pesanan. Buka menu Pesanan untuk memperbarui status.')}
 function updateOrderStatus(id,status){const o=db.orders.find(x=>x.id===id);if(o){o.status=status;save()}}
 function updateOrderPaid(id,val){const o=db.orders.find(x=>x.id===id);if(o){o.paid=Math.max(0,Number(val)||0);save()}}
@@ -358,9 +407,10 @@ const _oldAdjustStock=adjustStock;
 adjustStock=function(id,sign){const m=db.materials.find(x=>x.id===id);if(!m)return;const n=prompt(sign===1?'Jumlah stok masuk:':'Jumlah koreksi stok (akan dikurangi):','1');if(n===null)return;const qty=Number(n);if(!(qty>0))return alert('Masukkan jumlah lebih dari nol.');if(sign<0&&qty>m.stock)return alert('Stok tidak cukup.');m.stock+=sign*qty;db.stockMoves.unshift({date:new Date().toLocaleString('id-ID'),name:m.name,change:sign*qty,unit:m.unit});save()};
 function renderAll(){renderMaterials();renderBom();renderHistory();renderProductionPreview();renderUploadedCatalog();renderOrders();renderReports();if(document.getElementById('priceModel')){costBom.innerHTML=bomFor(priceModel.value).map(b=>esc(b.material.name)+': '+b.qty+' '+esc(b.unit)+' × '+rupiah(b.material.price)+' = '+rupiah(b.qty*b.material.price)).join('<br>')||'Belum ada resep bahan untuk model ini.'}}
 buildCutRows();
-
+refreshModelOptions();
 renderAll();
 renderUploadedCatalog();
+goHome();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
