@@ -1,12 +1,12 @@
 {
-  "name": "Manajemen Usaha Lemari Aluminium",
-  "short_name": "Lemari Aluminium",
+  "name": "Sistem Usaha Produksi",
+  "short_name": "Usaha Produksi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6f4",
   "theme_color": "#126b43",
-  "description": "Kalkulator ukuran, bahan, stok, HPP dan keuntungan",
+  "description": "Manajemen produksi aluminium, pagar, kanopi, harmonika, neon box, rombong dan box sound",
   "icons": [
     {
       "src": "./icons/icon.svg",
