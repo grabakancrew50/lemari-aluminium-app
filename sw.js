@@ -1,4 +1,4 @@
-const CACHE='usaha-produksi-v4.3.0';
+const CACHE='usaha-produksi-v4.4.1';
 const FILES=['./','./index.html','./manifest.json','./app.js','./v41.js','./v43.js','./icons/icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
